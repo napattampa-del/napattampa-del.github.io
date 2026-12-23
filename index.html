@@ -13,7 +13,7 @@ main{max-width:760px;margin:auto;padding:28px 16px 48px}h1{font-size:1.45rem;mar
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px;margin:0}dt{color:var(--mut);font-size:.85rem}dd{margin:0;font-variant-numeric:tabular-nums}
 .bad{color:var(--bad)}.ok{color:var(--ok)}ul{list-style:none;margin:0;padding:0}li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:10px 0;border-top:1px solid var(--line)}li span:last-child{font-variant-numeric:tabular-nums}
 </style></head><body><main>
-<h1>สถานะโมเดล D-Flow FM</h1><p id="age">กำลังโหลด…</p><div id="live"></div><h2 id="ph" hidden>รอบก่อนหน้า</h2><ul id="past"></ul>
+<h1>สถานะโมเดล D-Flow FM</h1><p id="age">กำลังโหลด…</p><div id="live"></div><div id="ml"></div><h2 id="ph" hidden>รอบก่อนหน้า</h2><ul id="past"></ul>
 </main><script>
 const u=location.hostname.split('.')[0],WEB=location.hostname.endsWith('github.io'),API=`https://api.github.com/repos/${u}/${u}.github.io/contents/status.json?ref=data`,RAW=`https://raw.githubusercontent.com/${u}/${u}.github.io/data/status.json`;
 // GitHub API is fresh but allows 60 calls an hour per network; the raw copy (up to 5 min old) is the fallback.
@@ -29,6 +29,11 @@ function draw(){const age=Math.max(0,Math.round((Date.now()/1000-D.updated)/60))
   for(const[k,v,c]of[['วันที่ในโมเดล',day(r.now)],['ช่วงจำลอง',day(r.start)+' – '+day(r.stop)],['ใช้เวลาไปแล้ว',dur(r.used_hours)],['เหลืออีกประมาณ',dur(r.left_hours)],['คาดว่าเสร็จ',r.left_hours==null?'–':clock(D.updated+r.left_hours*3600)],['error',r.errors||'ไม่มี',r.errors?'bad':'ok']]){const w=el('div');w.append(el('dt',k),el('dd',v,c));d.append(w)}
   s.append(b,d);return s}):[el('p','ตอนนี้ไม่มีโมเดลที่กำลังรัน')]));
  const O=D.runs.filter(r=>r.state!='running');$('ph').hidden=!O.length;$('past').replaceChildren(...O.map(r=>{const l=el('li');l.append(el('span',r.name),el('span',r.state=='finished'?'เสร็จแล้ว':`หยุดที่ ${r.percent.toFixed(1)}%`,r.state=='finished'?'ok':'bad'));return l}))}
-async function load(){try{const r=await get();if(!r.ok)throw 0;const n=await r.json();if(!D||n.updated>=D.updated)D=n}catch{if(!D){$('age').textContent='โหลดสถานะไม่ได้ จะลองใหม่ทุก 1 นาที'}}if(D)draw()}
+function ml(){const m=D.ml;if(!m)return;const T={waiting:'รอผลทดสอบก่อนตัดสินใจ',testing:'กำลังทดสอบรอบแรก',running:'กำลังรันวน',finished:'เสร็จแล้ว',stopped:'หยุดแล้ว',error:'มีปัญหา หยุดอยู่',skipped:'ไม่ทำ เพราะความลึกร่องมีผลน้อย'};
+ const s=el('section',null,'run');s.append(el('h3','ปรับความลึกร่องน้ำด้วย ML'),el('p',T[m.state]||m.state,m.state=='error'?'bad':m.state=='finished'?'ok':null));
+ if(m.round!=null){const b=el('div',null,'bar'),i=el('i');i.style.width=100*m.round/m.max+'%';b.append(i);const d=el('dl');
+  for(const[k,v]of[['รันแล้ว',`${m.round} จากไม่เกิน ${m.max} รอบ`],['RMSE ดีที่สุด',m.best==null?'–':m.best.toFixed(3)+' ม.'],['RMSE ก่อนปรับ',m.first==null?'–':m.first.toFixed(3)+' ม.'],['เหลืออีกไม่เกิน',m.state=='running'?dur(m.left_hours):'–']]){const w=el('div');w.append(el('dt',k),el('dd',v));d.append(w)}s.append(b,d)}
+ $('ml').replaceChildren(s)}
+async function load(){try{const r=await get();if(!r.ok)throw 0;const n=await r.json();if(!D||n.updated>=D.updated)D=n}catch{if(!D){$('age').textContent='โหลดสถานะไม่ได้ จะลองใหม่ทุก 1 นาที'}}if(D){draw();ml()}}
 load();setInterval(()=>{if(!document.hidden)load()},75000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D&&Date.now()/1000-D.updated>75)load()});setInterval(()=>D&&draw(),20000);
 </script></body></html>
