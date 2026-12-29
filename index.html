@@ -43,7 +43,14 @@ summary::before,summary::after{content:"";position:absolute;left:1px;top:27px;wi
 summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--mut)}summary:hover b{text-decoration:underline;text-underline-offset:.2em}
 .body{padding:2px 0 34px 26px}.body p{margin:8px 0}.body .scroll{margin-top:16px}
 #past td:first-child{white-space:normal;min-width:15em}
-@media(max-width:560px){table{font-size:.8125rem}th,td{padding-left:10px}tbody th{min-width:6.2em}td small{font-size:.75rem}#past td:first-child{min-width:10em}.body{padding-left:0}h1{margin-top:36px}h2{margin-top:64px}.facts{display:grid;gap:2px}.facts dt{min-width:6.5em}#rmse{height:270px}}
+.duo{table-layout:fixed;margin:28px 0 0;font-size:1rem}.duo caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.duo th,.duo td,.duo th:first-child,.duo td:first-child{text-align:center;white-space:normal;border:0;padding:0 14px;vertical-align:top;min-width:0}.duo thead th,.duo thead th:first-child{padding-bottom:26px;color:var(--ink)}
+.duo thead span,.duo thead em{display:block;font-style:normal;font-size:.9375rem;color:var(--mut)}.duo thead strong{display:block;font-size:clamp(1.9rem,1.1rem + 3.4vw,3.1rem);line-height:1.25;font-variant-numeric:tabular-nums}
+.duo .k th,.duo .k th:first-child{border-top:1px solid var(--rule);padding:14px 0 4px;font-size:.875rem;color:var(--mut)}.duo tbody td,.duo tbody td:first-child{padding-bottom:22px}
+.duo b{display:block;font-size:clamp(1.25rem,1rem + 1.1vw,1.625rem);line-height:1.4}.duo b.wait{color:var(--mut);font-weight:400}.duo td small{color:var(--mut);font-weight:400;font-size:.875rem;line-height:1.5}
+.duo ul{list-style:none;margin:4px 0 0;padding:0}.duo li{line-height:1.8}.duo .no{color:var(--mut)}
+.bar{height:12px;max-width:220px;margin:10px auto 0;border:1px solid var(--ink)}.bar i{display:block;height:100%;background:var(--water)}
+@media(max-width:560px){table{font-size:.8125rem}th,td{padding-left:10px}tbody th{min-width:6.2em}.duo tbody td,.duo tbody td:first-child{padding-left:6px;padding-right:6px}.duo li{font-size:.875rem}td small{font-size:.75rem}#past td:first-child{min-width:10em}.body{padding-left:0}h1{margin-top:36px}h2{margin-top:64px}.facts{display:grid;gap:2px}.facts dt{min-width:6.5em}#rmse{height:270px}}
 </style></head><body><div class="wrap">
 <header><p>สถานะโมเดล D-Flow FM</p><p><a href="https://github.com/napattampa-del/GOT-SLR-inundation/blob/main/reports/thesis_report.pdf" target="_blank" rel="noopener">เปิดวิทยานิพนธ์ (PDF)</a> <span class="small">ต้องล็อกอิน GitHub ด้วยบัญชีเจ้าของ</span></p></header>
 <main>
@@ -52,7 +59,7 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <section id="live" aria-label="โมเดลที่กำลังรัน"></section>
 <section id="ml" hidden></section>
 <section id="ver" hidden><h2 id="verh"></h2><p id="verp"></p>
-<div class="scroll" tabindex="0" role="region" aria-label="ตารางเทียบรุ่นโปรแกรม"><table><thead><tr><th scope="col">รายการ</th><th scope="col">รุ่นเดิม</th><th scope="col">รุ่นใหม่</th></tr></thead><tbody id="verb"></tbody></table></div><p class="note" id="vern"></p></section>
+<table class="duo"><caption id="verc"></caption><thead><tr id="vert"></tr></thead><tbody id="verb"></tbody></table><p class="note" id="vern"></p></section>
 
 <section id="fit"><h2>โมเดลคลาดเคลื่อนเฉลี่ย 0.20 ม. จากค่าวัดจริง ต่ำกว่าเกณฑ์ 0.30 ม.</h2>
 <p>ตรวจ 30 วัน (15 ธ.ค. 2024 – 14 ม.ค. 2025) กับ 6 สถานี RMSE, R² และเวลาผ่านครบทุกสถานี (R² เฉลี่ย 0.94) ส่วนระดับน้ำสูงสุดผ่าน 3 จาก 6 สถานี <span id="mlnote"></span></p>
@@ -134,11 +141,18 @@ function ml(){const m=D.ml;if(!m)return;const on=['waiting','testing','running',
  if(!on)return;const T={waiting:'รอผลทดสอบก่อนตัดสินใจ',testing:'กำลังทดสอบรอบแรก',running:'กำลังรันวน',error:'มีปัญหา หยุดอยู่'},d=el('dl',null,'facts');
  for(const[k,v]of[['สถานะ',T[m.state]],...(m.round!=null?[['รันแล้ว',`${m.round} จากไม่เกิน ${m.max} รอบ`]]:[]),...(m.best!=null?[['RMSE ดีที่สุด',m.best.toFixed(3)+' ม.']]:[]),...(m.state=='running'?[['เหลือไม่เกิน',dur(m.left_hours)]]:[])]){const w=el('div');w.append(el('dt',k),el('dd',v));d.append(w)}
  s.replaceChildren(el('h2','กำลังปรับค่าด้วย ML'),d)}
-// Old against new program version: state and time come from the two runs themselves, the other rows from compare.json.
-function ver(){const c=D.compare,s=$('ver');s.hidden=!c;if(!c)return;const r=c.runs.map(i=>D.runs.find(x=>x.id==i)),w='รอผล';
- const live=[['สถานะ',...r.map(x=>!x?'รอคิว':x.state=='finished'?'เสร็จ':x.state=='running'?`กำลังรัน ${x.percent.toFixed(1)}%`:`หยุดที่ ${x.percent.toFixed(1)}%`)],['เวลาที่ใช้รัน',...r.map(x=>!x?w:x.state=='finished'?dur(x.used_hours):x.state=='running'?'ยังไม่จบ':w)]];
- $('verh').textContent=c.head;$('verp').textContent=c.text;$('vern').textContent=c.note;
- $('verb').replaceChildren(...[...c.about,...live,...c.results].map(([k,a,b])=>{const l=el('tr'),h=el('th',k);h.scope='row';l.append(h,el('td',a??w),el('td',b??w));return l}))}
+// Two program versions side by side, like a product comparison. State and run time come from the two runs themselves, the rest from compare.json.
+function ver(){const c=D.compare,s=$('ver');s.hidden=!c;if(!c)return;const r=c.runs.map(i=>D.runs.find(x=>x.id==i)),both=r.every(x=>x&&x.state=='finished'),h=r.map(x=>x?x.used_hours:0),top=Math.max(...h),low=Math.min(...h);
+ $('verh').textContent=c.head;$('verp').textContent=c.text;$('vern').textContent=c.note;$('verc').textContent='เทียบ '+c.names.map(n=>n[0]+' '+n[1]).join(' กับ ');
+ $('vert').replaceChildren(...c.names.map(n=>{const e=el('th');e.scope='col';e.append(el('span',n[0]),el('strong',n[1]),el('em',n[2]));return e}));
+ const say=i=>!both?'รันจบแล้ว':top/low<1.02?'เร็วเท่ากัน':h[i]==low?`เร็วกว่า ${Math.round(100*(1-low/top))}%`:'';
+ const run=r.map((x,i)=>!x?['รอคิว','เริ่มเมื่อรุ่นเดิมจบ',0]:x.state=='finished'?[dur(h[i]),say(i),both?100*h[i]/top:100]:x.state=='running'?[x.percent.toFixed(0)+'%',`กำลังรัน เหลือ ${dur(x.left_hours)}`,x.percent]:[x.percent.toFixed(0)+'%','หยุดอยู่',x.percent]);
+ const R=[];for(const[k,a,b]of[['เวลารันชุดทดสอบ 6 วัน',...run],...c.rows]){const l=el('tr',null,'k'),q=el('th',k),v=el('tr');q.colSpan=2;l.append(q);
+  for(const x of[a,b]){const d=el('td'),w=x||['–','รอผล'];
+   if(Array.isArray(w[0])){const u=el('ul');for(const[n,on]of w[0])u.append(el('li',on?n:n+' ไม่มี',on?null:'no'));d.append(u)}else d.append(el('b',w[0],x?null:'wait'));
+   if(w[1])d.append(el('small',w[1]));if(w[2]!=null){const m=el('div',null,'bar'),f=el('i');f.style.width=w[2]+'%';m.append(f);d.append(m)}v.append(d)}
+  R.push(l,v)}
+ $('verb').replaceChildren(...R)}
 // RMSE of the four 30-day checks, same gauges and period: Bangkok Bridge, river mouth, Tha Chin, Mae Klong, Bang Tabun, Bang Pakong
 const ROUND=['ก่อนปรับ','ML รอบแรก','แก้ความลึก','กริดใหม่ + ML'],ST=['สะพานกรุงเทพ','ปากเจ้าพระยา','ท่าจีน','แม่กลอง','บางตะบูน','บางปะกง'],V=[[.418,.354,.389,.224],[.320,.296,.253,.176],[.565,.276,.297,.185],[.496,.417,.250,.181],[.408,.408,.257,.249],[.445,.366,.277,.179]];
 function chart(){const c=$('rmse'),W=c.clientWidth,H=c.clientHeight,l=34,r=74,t=14,b=30,X=i=>l+24+i*(W-l-r-24)/3,Y=v=>t+(H-t-b)*(1-v/.6),NS='http://www.w3.org/2000/svg';if(!W)return;
