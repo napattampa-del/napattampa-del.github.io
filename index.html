@@ -149,7 +149,7 @@ function ver(){const c=D.compare,s=$('ver');s.hidden=!c;if(!c)return;const r=c.r
  const run=r.map((x,i)=>!x?['รอคิว','เริ่มเมื่อรุ่นเดิมจบ',0]:x.state=='finished'?[dur(h[i]),say(i),both?100*h[i]/top:100]:x.state=='running'?[x.percent.toFixed(0)+'%',`กำลังรัน เหลือ ${dur(x.left_hours)}`,x.percent]:[x.percent.toFixed(0)+'%','หยุดอยู่',x.percent]);
  const R=[];for(const[k,a,b]of[['เวลารันชุดทดสอบ 6 วัน',...run],...c.rows]){const l=el('tr',null,'k'),q=el('th',k),v=el('tr');q.colSpan=2;l.append(q);
   for(const x of[a,b]){const d=el('td'),w=x||['–','รอผล'];
-   if(Array.isArray(w[0])){const u=el('ul');for(const[n,on]of w[0])u.append(el('li',on?n:n+' ไม่มี',on?null:'no'));d.append(u)}else d.append(el('b',w[0],x?null:'wait'));
+   if(Array.isArray(w[0])){const u=el('ul');for(const[n,on]of w[0])u.append(el('li',on?n:n+' ยังไม่ได้ติดตั้ง',on?null:'no'));d.append(u)}else d.append(el('b',w[0],x?null:'wait'));
    if(w[1])d.append(el('small',w[1]));if(w[2]!=null){const m=el('div',null,'bar'),f=el('i');f.style.width=w[2]+'%';m.append(f);d.append(m)}v.append(d)}
   R.push(l,v)}
  $('verb').replaceChildren(...R)}
