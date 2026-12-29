@@ -51,6 +51,8 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <noscript><p>หน้านี้ต้องเปิด JavaScript จึงจะแสดงสถานะล่าสุดได้ ผลการทดสอบด้านล่างอ่านได้ตามปกติ</p></noscript>
 <section id="live" aria-label="โมเดลที่กำลังรัน"></section>
 <section id="ml" hidden></section>
+<section id="ver" hidden><h2 id="verh"></h2><p id="verp"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="ตารางเทียบรุ่นโปรแกรม"><table><thead><tr><th scope="col">รายการ</th><th scope="col">รุ่นเดิม</th><th scope="col">รุ่นใหม่</th></tr></thead><tbody id="verb"></tbody></table></div><p class="note" id="vern"></p></section>
 
 <section id="fit"><h2>โมเดลคลาดเคลื่อนเฉลี่ย 0.20 ม. จากค่าวัดจริง ต่ำกว่าเกณฑ์ 0.30 ม.</h2>
 <p>ตรวจ 30 วัน (15 ธ.ค. 2024 – 14 ม.ค. 2025) กับ 6 สถานี RMSE, R² และเวลาผ่านครบทุกสถานี (R² เฉลี่ย 0.94) ส่วนระดับน้ำสูงสุดผ่าน 3 จาก 6 สถานี <span id="mlnote"></span></p>
@@ -132,6 +134,11 @@ function ml(){const m=D.ml;if(!m)return;const on=['waiting','testing','running',
  if(!on)return;const T={waiting:'รอผลทดสอบก่อนตัดสินใจ',testing:'กำลังทดสอบรอบแรก',running:'กำลังรันวน',error:'มีปัญหา หยุดอยู่'},d=el('dl',null,'facts');
  for(const[k,v]of[['สถานะ',T[m.state]],...(m.round!=null?[['รันแล้ว',`${m.round} จากไม่เกิน ${m.max} รอบ`]]:[]),...(m.best!=null?[['RMSE ดีที่สุด',m.best.toFixed(3)+' ม.']]:[]),...(m.state=='running'?[['เหลือไม่เกิน',dur(m.left_hours)]]:[])]){const w=el('div');w.append(el('dt',k),el('dd',v));d.append(w)}
  s.replaceChildren(el('h2','กำลังปรับค่าด้วย ML'),d)}
+// Old against new program version: state and time come from the two runs themselves, the other rows from compare.json.
+function ver(){const c=D.compare,s=$('ver');s.hidden=!c;if(!c)return;const r=c.runs.map(i=>D.runs.find(x=>x.id==i)),w='รอผล';
+ const live=[['สถานะ',...r.map(x=>!x?'รอคิว':x.state=='finished'?'เสร็จ':x.state=='running'?`กำลังรัน ${x.percent.toFixed(1)}%`:`หยุดที่ ${x.percent.toFixed(1)}%`)],['เวลาที่ใช้รัน',...r.map(x=>!x?w:x.state=='finished'?dur(x.used_hours):x.state=='running'?'ยังไม่จบ':w)]];
+ $('verh').textContent=c.head;$('verp').textContent=c.text;$('vern').textContent=c.note;
+ $('verb').replaceChildren(...[...c.about,...live,...c.results].map(([k,a,b])=>{const l=el('tr'),h=el('th',k);h.scope='row';l.append(h,el('td',a??w),el('td',b??w));return l}))}
 // RMSE of the four 30-day checks, same gauges and period: Bangkok Bridge, river mouth, Tha Chin, Mae Klong, Bang Tabun, Bang Pakong
 const ROUND=['ก่อนปรับ','ML รอบแรก','แก้ความลึก','กริดใหม่ + ML'],ST=['สะพานกรุงเทพ','ปากเจ้าพระยา','ท่าจีน','แม่กลอง','บางตะบูน','บางปะกง'],V=[[.418,.354,.389,.224],[.320,.296,.253,.176],[.565,.276,.297,.185],[.496,.417,.250,.181],[.408,.408,.257,.249],[.445,.366,.277,.179]];
 function chart(){const c=$('rmse'),W=c.clientWidth,H=c.clientHeight,l=34,r=74,t=14,b=30,X=i=>l+24+i*(W-l-r-24)/3,Y=v=>t+(H-t-b)*(1-v/.6),NS='http://www.w3.org/2000/svg';if(!W)return;
@@ -144,6 +151,6 @@ function chart(){const c=$('rmse'),W=c.clientWidth,H=c.clientHeight,l=34,r=74,t=
  M.forEach((v,i)=>{const g=add('circle',{cx:X(i),cy:Y(v),r:5,fill:'var(--ink)',stroke:'var(--paper)','stroke-width':2}),n=document.createElementNS(NS,'title');n.textContent=`${ROUND[i]} เฉลี่ย ${v.toFixed(2)} ม.: `+ST.map((k,j)=>`${k} ${V[j][i].toFixed(2)}`).join(', ');g.append(n);
   if(i<3)add('text',{x:X(i)+8,y:Y(v)-9,'font-weight':700,fill:'var(--ink)',stroke:'var(--paper)','stroke-width':4,'paint-order':'stroke'},v.toFixed(2));add('text',{x:X(i),y:H-8,'text-anchor':'middle',fill:'var(--mut)'},ROUND[i])});
  add('text',{x:X(3)+12,y:Y(M[3])+4,'font-weight':700,fill:'var(--ink)'},'เฉลี่ย '+M[3].toFixed(2));c.replaceChildren(s)}
-async function load(){try{const r=await get();if(!r.ok)throw 0;const n=await r.json();if(!D||n.updated>=D.updated)D=n}catch{if(!D){$('head').textContent='โหลดสถานะไม่ได้';$('age').textContent='จะลองใหม่ทุก 1 นาที ผลการทดสอบด้านล่างยังอ่านได้ตามปกติ'}}if(D){draw();ml()}}
+async function load(){try{const r=await get();if(!r.ok)throw 0;const n=await r.json();if(!D||n.updated>=D.updated)D=n}catch{if(!D){$('head').textContent='โหลดสถานะไม่ได้';$('age').textContent='จะลองใหม่ทุก 1 นาที ผลการทดสอบด้านล่างยังอ่านได้ตามปกติ'}}if(D){draw();ml();ver()}}
 chart();addEventListener('resize',chart);load();setInterval(()=>{if(!document.hidden)load()},75000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D&&Date.now()/1000-D.updated>75)load()});setInterval(()=>D&&draw(),20000);
 </script></body></html>
