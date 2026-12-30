@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>ไฟล์ตั้งค่า MDU ของโมเดล v7.1</title>
+<link rel="icon" href="icon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="icon.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+/* Colours follow the navy charts used for the model depths: white deep water, blue shallows, buff land, magenta overprint, black-and-white border scale. */
+:root{color-scheme:light dark;--paper:#fcfdfd;--ink:#16222b;--mut:#53636d;--rule:#d3dce1;--water:#a9d3e6;--land:#efe2b9;--mark:#a31c6a;--plate:#fff;
+--font:"Leelawadee UI","Noto Sans Thai",Thonburi,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#121b21;--ink:#e8eff2;--mut:#9fb0b9;--rule:#33434c;--water:#27596f;--land:#5d5333;--mark:#ee86bf}}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 var(--font)}
+.wrap{max-width:920px;margin:auto;padding:20px 20px 72px}
+a{color:var(--mark);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
+::selection{background:var(--water);color:var(--ink)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}header p{margin:0}header a{display:inline-block;padding:10px 0;margin:-10px 0}
+.mut{color:var(--mut)}.small,figcaption,.note{font-size:.875rem;color:var(--mut)}.bad{color:var(--mark);font-weight:600}
+h1{font-size:clamp(1.5rem,1.15rem + 1.6vw,2.125rem);line-height:1.4;font-weight:700;margin:40px 0 4px;max-width:20em;text-wrap:balance}
+#age{margin:0 0 36px}
+h2{font-size:1.375rem;line-height:1.45;margin:72px 0 8px;text-wrap:balance}h2+p{margin-top:0}
+p{max-width:44em}
+
+.run{margin:0 0 34px}.run .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.run h3{margin:0;font-size:1.0625rem;line-height:1.5;font-weight:600}.run h3 span{display:block;font-weight:400;font-size:.875rem;color:var(--mut)}
+.pc{font-size:1.75rem;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
+.track{position:relative;height:30px;margin-top:10px;border:1px solid var(--ink)}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--water)}.track i.spin{background:var(--land)}
+.track b{position:absolute;top:-7px;bottom:-7px;width:3px;margin-left:-1.5px;background:var(--mark)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 32px;margin:12px 0 0;font-variant-numeric:tabular-nums}.facts div{display:flex;gap:.5em}.facts dt{color:var(--mut)}.facts dd{margin:0}
+.scale{position:relative;height:9px;border:1px solid var(--ink);display:flex}.scale i{height:100%}.scale i:nth-child(odd){background:var(--ink)}
+.ticks{position:relative;height:1.7em;font-size:.875rem;color:var(--mut)}.ticks span{position:absolute;white-space:nowrap;padding-top:3px}
+.key{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 0;padding:0;list-style:none}.key i{display:inline-block;width:18px;height:12px;margin-right:8px;border:1px solid var(--ink);background:var(--water)}.key .l{background:var(--land)}.key .m{width:3px;height:16px;border:0;background:var(--mark);vertical-align:-3px}
+
+figure{margin:24px 0 0}figure img,figure video{width:100%;height:auto;display:block;background:#fff}figcaption{margin-top:8px;max-width:52em}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 36px}.pair figure{min-width:0}.plot{height:290px}.plot svg,#amp svg{display:block;width:100%;height:100%;overflow:visible;font:.8125rem var(--font)}
+.scroll{overflow-x:auto;margin:24px 0 0}table{border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeric:tabular-nums}
+th,td{padding:9px 0 9px 22px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:400;color:var(--mut);vertical-align:bottom;border-color:var(--ink);white-space:normal;line-height:1.45;text-wrap:balance}tbody th{font-weight:400;white-space:normal;line-height:1.45}.sum th,.sum td{font-weight:600}td small{display:block;color:var(--mark);font-size:.8125rem;font-weight:600}
+
+.key .ob{border-radius:50%;width:11px;height:11px;border:0;background:var(--ink)}.key .mo{width:11px;height:11px;border:0;background:var(--mark)}#tide details{margin-top:20px}
+.log{margin:24px 0 0}.log h3{margin:0;font-size:1.0625rem}.log ul{margin:6px 0 0;padding-left:1.2em;max-width:46em}.log li{margin:5px 0}.log li b{font-weight:600}
+h2 .v,summary .v{display:inline-block;margin-right:.45em;padding:0 .4em;border:1px solid currentColor;color:var(--mark);font-weight:700;font-variant-numeric:tabular-nums}
+#vers td:nth-child(2),#vers th:nth-child(2){text-align:left;white-space:normal;min-width:17em}#vers tbody th{min-width:8.5em}#vers tbody b{display:block;font-size:1.0625rem}#vers td,#vers tbody th{vertical-align:top}#vers .now{background:color-mix(in srgb,var(--water) 32%,transparent)}#vers .now th{padding-left:8px}
+details{border-bottom:1px solid var(--rule)}details:first-of-type{border-top:1px solid var(--ink)}
+summary{display:flex;flex-wrap:wrap;gap:0 24px;padding:14px 0 14px 26px;cursor:pointer;position:relative;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;left:1px;top:27px;width:13px;height:2px;background:var(--mark)}summary::after{left:6.5px;top:21.5px;width:2px;height:13px}details[open]>summary::after{display:none}
+summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--mut)}summary:hover b{text-decoration:underline;text-underline-offset:.2em}
+.body{padding:2px 0 34px 26px}.body p{margin:8px 0}.body .scroll{margin-top:16px}
+#past td:first-child{white-space:normal;min-width:15em}
+.duo{table-layout:fixed;margin:28px 0 0;font-size:1rem}.duo caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.duo th,.duo td,.duo th:first-child,.duo td:first-child{text-align:center;white-space:normal;border:0;padding:0 14px;vertical-align:top;min-width:0}.duo thead th,.duo thead th:first-child{padding-bottom:26px;color:var(--ink)}
+.duo thead span,.duo thead em{display:block;font-style:normal;font-size:.9375rem;color:var(--mut)}.duo thead strong{display:block;font-size:clamp(1.9rem,1.1rem + 3.4vw,3.1rem);line-height:1.25;font-variant-numeric:tabular-nums}
+.duo .k th,.duo .k th:first-child{border-top:1px solid var(--rule);padding:14px 0 4px;font-size:.875rem;color:var(--mut)}.duo tbody td,.duo tbody td:first-child{padding-bottom:22px}
+.duo b{display:block;font-size:clamp(1.25rem,1rem + 1.1vw,1.625rem);line-height:1.4}.duo b.wait{color:var(--mut);font-weight:400}.duo td small{color:var(--mut);font-weight:400;font-size:.875rem;line-height:1.5}
+.duo ul{list-style:none;margin:4px 0 0;padding:0}.duo li{line-height:1.8}.duo .no{color:var(--mut)}
+.bar{height:12px;max-width:220px;margin:10px auto 0;border:1px solid var(--ink)}.bar i{display:block;height:100%;background:var(--water)}
+@media(max-width:560px){table{font-size:.8125rem}th,td{padding-left:10px}tbody th{min-width:6.2em}.duo tbody td,.duo tbody td:first-child{padding-left:6px;padding-right:6px}.duo li{font-size:.875rem}td small{font-size:.75rem}#past td:first-child{min-width:10em}.body{padding-left:0}h1{margin-top:36px}h2{margin-top:64px}.facts{display:grid;gap:2px}.facts dt{min-width:6.5em}.plot{height:260px}}
+
+.mdu table{font-size:.9375rem}.mdu th,.mdu td,.mdu th:first-child{text-align:left;white-space:normal;vertical-align:top;padding:9px 0 9px 22px}.mdu th:first-child{padding-left:0;width:15em}.mdu td:nth-child(2){min-width:15em}.mdu td:last-child{min-width:14em}
+.mdu .v{font-variant-numeric:tabular-nums;min-width:11.5em;overflow-wrap:break-word}.mdu code{font:600 .9em/1.5 Consolas,"SF Mono",Menlo,monospace;overflow-wrap:anywhere}.mdu .g th{padding:34px 0 8px;border-bottom-color:var(--ink)}.mdu .g b{font-size:1.0625rem}.mdu .g code{font-weight:400;color:var(--mut)}
+.w{display:inline-block;margin-right:.5em;color:var(--mut);font-size:.8125rem}
+@media(max-width:560px){.mdu,.mdu table,.mdu tbody,.mdu tr,.mdu td,.mdu th{display:block;width:auto!important;min-width:0!important}.mdu thead{display:none}.mdu table{font-size:.9375rem}.mdu tr{padding:12px 0;border-bottom:1px solid var(--rule)}.mdu th,.mdu td,.mdu th:first-child{padding:1px 0;border:0}.mdu .g{padding:30px 0 6px;border-color:var(--ink)}.mdu .g th{padding:0}.mdu td:empty{display:none}.mdu td:nth-child(3)::before{content:"ค่าที่ใช้: ";color:var(--mut)}}
+</style></head><body><div class="wrap">
+<header><p><a href="index.html">กลับไปหน้าสถานะโมเดล</a></p></header>
+<main><h1>ไฟล์ตั้งค่า (MDU) ของโมเดล v7.1</h1>
+<p>MDU คือไฟล์ข้อความที่บอก D-Flow FM ว่าใช้กริดไหน รันช่วงไหน คำนวณอย่างไร และบันทึกอะไร ตารางนี้มีครบทั้ง 83 ตัวแปรในไฟล์</p>
+<p>โมเดลมี 2 แบบ คือรันตรวจ 30 วันกับรันทั้งปี ช่องที่มีค่าเดียวใช้เหมือนกันทั้งสองแบบ ข้อมูลอย่างลม น้ำท่า และน้ำขึ้นน้ำลงไม่ได้อยู่ในไฟล์นี้ แต่อยู่ในไฟล์ที่หัวข้อแรงขับจากภายนอกชี้ไป</p>
+<div class="scroll mdu" tabindex="0" role="region" aria-label="ตารางตัวแปรในไฟล์ MDU"><table><thead><tr><th scope="col">ตัวแปร</th><th scope="col">คืออะไร</th><th scope="col">ค่าที่ใช้</th><th scope="col">ความหมายของค่านี้</th></tr></thead><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>ทั่วไป</b> <code>[General]</code></th></tr>
+<tr><th scope="row"><code>Program</code></th><td>ชื่อโปรแกรมที่ใช้ไฟล์นี้</td><td class="v">D-Flow FM</td><td>โปรแกรมคำนวณการไหลแบบกริดยืดหยุ่นของ Deltares</td></tr>
+<tr><th scope="row"><code>fileType</code></th><td>ชนิดของไฟล์</td><td class="v">modelDef</td><td>ไฟล์นิยามโมเดล</td></tr>
+<tr><th scope="row"><code>fileVersion</code></th><td>เวอร์ชันของรูปแบบไฟล์ MDU</td><td class="v">1.09</td><td></td></tr>
+<tr><th scope="row"><code>AutoStart</code></th><td>ให้เริ่มคำนวณเองเมื่อเปิดโปรแกรมหรือไม่</td><td class="v">0</td><td>ไม่ เริ่มด้วยคำสั่งรัน</td></tr>
+<tr><th scope="row"><code>PathsRelativeToParent</code></th><td>วิธีหาตำแหน่งของไฟล์ย่อย</td><td class="v">0</td><td>นับจากโฟลเดอร์ของไฟล์ MDU</td></tr>
+</tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>กริดและระดับพื้น</b> <code>[geometry]</code></th></tr>
+<tr><th scope="row"><code>FixedWeirFile</code></th><td>ไฟล์แนวสันที่กันน้ำ พร้อมระดับสัน</td><td class="v">levee_<wbr>fxw.pliz</td><td>คันกั้นน้ำ ถนน และตลิ่ง</td></tr>
+<tr><th scope="row"><code>Kmx</code></th><td>จำนวนชั้นน้ำในแนวดิ่ง</td><td class="v">0</td><td>โมเดล 2 มิติ เฉลี่ยตลอดความลึก</td></tr>
+<tr><th scope="row"><code>NetFile</code></th><td>ไฟล์กริดและระดับพื้น</td><td class="v">GOT_<wbr>net.nc</td><td>203,004 ช่อง รวมท้องทะเล ท้องแม่น้ำ และแผ่นดิน</td></tr>
+<tr><th scope="row"><code>BathymetryFile</code></th><td>ไฟล์ความลึกแยกต่างหาก</td><td class="v">(ว่าง)</td><td>ไม่ใช้ เพราะระดับพื้นอยู่ในไฟล์กริดแล้ว</td></tr>
+<tr><th scope="row"><code>WaterLevIni</code></th><td>ระดับน้ำตอนเริ่มรัน (ม.)</td><td class="v">0.0</td><td>เท่ากับระดับทะเลปานกลาง</td></tr>
+<tr><th scope="row"><code>BedLevUni</code></th><td>ระดับพื้นสำรอง (ม.)</td><td class="v">-5.0</td><td>ใช้เฉพาะจุดกริดที่ไม่มีค่าระดับพื้น</td></tr>
+<tr><th scope="row"><code>BedLevType</code></th><td>วิธีอ่านระดับพื้นจากกริด</td><td class="v">3</td><td>อ่านที่มุมช่องกริด ระดับพื้นของช่องคือมุมที่ต่ำที่สุด</td></tr>
+<tr><th scope="row"><code>Conveyance2D</code></th><td>วิธีคิดรัศมีชลศาสตร์ ซึ่งใช้คำนวณแรงเสียดทาน</td><td class="v">1</td><td>พื้นที่หน้าตัดน้ำหารด้วยความยาวขอบที่เปียก</td></tr>
+<tr><th scope="row"><code>AngLat</code></th><td>ละติจูดอ้างอิงของแรงคอริออลิส (องศา)</td><td class="v">9.0</td><td>ไม่มีผล ใช้เฉพาะกริดพิกัดฉาก กริดนี้คิดตามละติจูดจริงของแต่ละจุด</td></tr>
+</tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>เวลา</b> <code>[time]</code></th></tr>
+<tr><th scope="row"><code>RefDate</code></th><td>วันอ้างอิงที่ใช้นับเวลาทั้งหมด</td><td class="v"><span class="w">30 วัน</span>20240528<br><span class="w">ทั้งปี</span>20240501</td><td><span class="w">30 วัน</span>28 พ.ค. 2024<br><span class="w">ทั้งปี</span>1 พ.ค. 2024</td></tr>
+<tr><th scope="row"><code>Tzone</code></th><td>เขตเวลาของข้อมูลนำเข้า (ชม.)</td><td class="v">7.0</td><td>เวลาไทย UTC+7</td></tr>
+<tr><th scope="row"><code>Tunit</code></th><td>หน่วยของเวลาเริ่มและเวลาจบ</td><td class="v">S</td><td>วินาที</td></tr>
+<tr><th scope="row"><code>DtUser</code></th><td>ช่วงเวลาที่อัปเดตแรงขับจากภายนอก (วินาที)</td><td class="v">300.0</td><td>ทุก 5 นาที</td></tr>
+<tr><th scope="row"><code>DtNodal</code></th><td>ช่วงเวลาที่อัปเดต nodal factor ของน้ำขึ้นน้ำลง (วินาที)</td><td class="v">21600.0</td><td>ทุก 6 ชั่วโมง</td></tr>
+<tr><th scope="row"><code>DtMax</code></th><td>ก้าวเวลาคำนวณที่ยาวที่สุด (วินาที)</td><td class="v">60.0</td><td>ไม่เกิน 1 นาที</td></tr>
+<tr><th scope="row"><code>DtInit</code></th><td>ก้าวเวลาแรก (วินาที)</td><td class="v">1.0</td><td></td></tr>
+<tr><th scope="row"><code>AutoTimestep</code></th><td>ให้โปรแกรมปรับก้าวเวลาเองหรือไม่</td><td class="v">1</td><td>ปรับเองตามความเร็วน้ำและขนาดช่องกริด</td></tr>
+<tr><th scope="row"><code>TStart</code></th><td>เวลาเริ่มรัน นับจากวันอ้างอิง</td><td class="v"><span class="w">30 วัน</span>16070400<br><span class="w">ทั้งปี</span>1296000</td><td><span class="w">30 วัน</span>30 พ.ย. 2024<br><span class="w">ทั้งปี</span>16 พ.ค. 2024</td></tr>
+<tr><th scope="row"><code>TStop</code></th><td>เวลาจบรัน นับจากวันอ้างอิง</td><td class="v"><span class="w">30 วัน</span>19958400<br><span class="w">ทั้งปี</span>34214400</td><td><span class="w">30 วัน</span>14 ม.ค. 2025<br><span class="w">ทั้งปี</span>1 มิ.ย. 2025</td></tr>
+</tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>กระบวนการทางกายภาพ</b> <code>[physics]</code></th></tr>
+<tr><th scope="row"><code>InitialSalinity</code></th><td>ความเค็มตอนเริ่มรัน แบบค่าเดียว (psu)</td><td class="v"><span class="w">30 วัน</span>32.04383403<br><span class="w">ทั้งปี</span>32.087934</td><td><span class="w">30 วัน</span>ใช้เฉพาะจุดที่ไฟล์ความเค็มเริ่มต้นไม่ครอบคลุม<br><span class="w">ทั้งปี</span>ค่าของกรณี ค.ศ. 2100 ใช้เฉพาะจุดที่ไฟล์ความเค็มเริ่มต้นไม่ครอบคลุม</td></tr>
+<tr><th scope="row"><code>Idensform</code></th><td>สูตรคำนวณความหนาแน่นของน้ำ</td><td class="v">0</td><td>ความหนาแน่นคงที่ ความเค็มจึงไม่มีผลต่อกระแสน้ำ</td></tr>
+<tr><th scope="row"><code>Salinity</code></th><td>คำนวณความเค็มหรือไม่</td><td class="v">1</td><td>คำนวณ</td></tr>
+<tr><th scope="row"><code>Temperature</code></th><td>คำนวณอุณหภูมิหรือไม่</td><td class="v">0</td><td>ไม่คำนวณ</td></tr>
+<tr><th scope="row"><code>UnifFrictType</code></th><td>ชนิดของค่าความฝืด</td><td class="v">1</td><td>แมนนิง</td></tr>
+<tr><th scope="row"><code>UnifFrictCoef</code></th><td>ค่าความฝืดสำรอง</td><td class="v">0.023</td><td>ใช้เฉพาะจุดที่ไม่มีค่าในไฟล์ความฝืด</td></tr>
+<tr><th scope="row"><code>Heat_<wbr>eachstep</code></th><td>ความถี่ของการคำนวณความร้อน</td><td class="v">0</td><td>ไม่มีผล เพราะไม่ได้คำนวณอุณหภูมิ</td></tr>
+</tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>วิธีคำนวณ</b> <code>[numerics]</code></th></tr>
+<tr><th scope="row"><code>FixedWeirScheme</code></th><td>วิธีคำนวณน้ำไหลข้ามสัน</td><td class="v">6</td><td>น้ำข้ามได้เมื่อสูงกว่าสัน โดยสันแคบกว่าช่องกริดได้</td></tr>
+<tr><th scope="row"><code>CFLMax</code></th><td>เลขคูแรนท์สูงสุด ใช้จำกัดก้าวเวลา</td><td class="v">0.7</td><td>ในหนึ่งก้าวเวลา น้ำเดินทางได้ไม่เกิน 0.7 ของช่อง</td></tr>
+<tr><th scope="row"><code>Cstbnd</code></th><td>วิธีคิดความเร็วน้ำใกล้ขอบเปิด</td><td class="v">1</td><td>ใช้วิธีของ Delft3D</td></tr>
+<tr><th scope="row"><code>Tlfsmo</code></th><td>ช่วงเวลาที่ค่อย ๆ เพิ่มระดับน้ำที่ขอบเปิดตอนเริ่มรัน (วินาที)</td><td class="v">432000.0</td><td>5 วัน เพื่อไม่ให้เกิดคลื่นกระแทกตอนเริ่ม</td></tr>
+<tr><th scope="row"><code>Icgsolver</code></th><td>ตัวแก้ระบบสมการของระดับน้ำ</td><td class="v">7</td><td>แบบขนาน สำหรับรันหลายส่วนพร้อมกัน</td></tr>
+<tr><th scope="row"><code>Keepstbndonoutflow</code></th><td>คงความเค็มที่กำหนดไว้ที่ขอบเปิดขณะน้ำไหลออกหรือไม่</td><td class="v">0</td><td>ไม่ ตอนน้ำไหลออกใช้ความเค็มจากในโมเดล</td></tr>
+</tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>แรงขับจากภายนอก</b> <code>[external forcing]</code></th></tr>
+<tr><th scope="row"><code>ExtForceFile</code></th><td>ไฟล์แรงขับรูปแบบเก่า</td><td class="v">GOT_<wbr>forcing.ext</td><td>ลม น้ำท่าแม่น้ำ 4 สาย ความฝืด และความเค็มเริ่มต้น</td></tr>
+<tr><th scope="row"><code>ExtForceFileNew</code></th><td>ไฟล์แรงขับรูปแบบใหม่</td><td class="v">GOT_<wbr>boundaries.ext</td><td>ระดับน้ำและความเค็มที่ขอบเปิด 2 ด้าน</td></tr>
+<tr><th scope="row"><code>Rainfall</code></th><td>ใส่ฝนหรือไม่</td><td class="v">0</td><td>ไม่ใส่</td></tr>
+</tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>ผลลัพธ์ที่บันทึก</b> <code>[output]</code></th></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>waterlevel_<wbr>s0</code></th><td>แผนที่ระดับน้ำของก้าวเวลาก่อนหน้า</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>velocity_<wbr>component_<wbr>u0</code></th><td>แผนที่ความเร็วตั้งฉากกับขอบช่อง ก้าวเวลาก่อนหน้า</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>velocity_<wbr>component_<wbr>u1</code></th><td>แผนที่ความเร็วตั้งฉากกับขอบช่อง ก้าวเวลาปัจจุบัน</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>horizontal_<wbr>viscosity_<wbr>viu</code></th><td>แผนที่ความหนืดปั่นป่วนแนวราบ</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>horizontal_<wbr>diffusivity_<wbr>diu</code></th><td>แผนที่สัมประสิทธิ์การแพร่แนวราบ</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>flow_<wbr>flux_<wbr>q1</code></th><td>แผนที่อัตราการไหลผ่านขอบช่อง</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>numlimdt</code></th><td>แผนที่จำนวนครั้งที่ช่องนั้นทำให้ก้าวเวลาสั้นลง</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>taucurrent</code></th><td>แผนที่ความเค้นเฉือนที่ท้องน้ำ</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>chezy</code></th><td>แผนที่ค่าความฝืดเชซี</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>salinity</code></th><td>แผนที่ความเค็ม</td><td class="v">1</td><td>บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>temperature</code></th><td>แผนที่อุณหภูมิ</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrihis_<wbr>salinity</code></th><td>ความเค็มที่สถานี</td><td class="v">1</td><td>บันทึก</td></tr>
+<tr><th scope="row"><code>Wrihis_<wbr>temperature</code></th><td>อุณหภูมิที่สถานี</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrihis_<wbr>sourcesink</code></th><td>อัตราน้ำท่าที่ปล่อยเข้าโมเดล</td><td class="v">1</td><td>บันทึก ใช้ตรวจว่าน้ำท่าเข้าครบ</td></tr>
+<tr><th scope="row"><code>OutputDir</code></th><td>โฟลเดอร์เก็บผลลัพธ์</td><td class="v">DFM_<wbr>OUTPUT</td><td></td></tr>
+<tr><th scope="row"><code>MapInterval</code></th><td>ช่วงเวลาบันทึกแผนที่: ทุกกี่วินาที เวลาเริ่ม เวลาจบ</td><td class="v"><span class="w">30 วัน</span>3600 17366400 19958400<br><span class="w">ทั้งปี</span>3600 2678400 34214400</td><td><span class="w">30 วัน</span>ทุก 1 ชั่วโมง ตั้งแต่ 15 ธ.ค. 2024 ถึง 14 ม.ค. 2025<br><span class="w">ทั้งปี</span>ทุก 1 ชั่วโมง ตั้งแต่ 1 มิ.ย. 2024 ถึง 1 มิ.ย. 2025</td></tr>
+<tr><th scope="row"><code>HisInterval</code></th><td>ช่วงเวลาบันทึกค่าที่สถานี (วินาที)</td><td class="v">600</td><td>ทุก 10 นาที</td></tr>
+<tr><th scope="row"><code>RstInterval</code></th><td>ช่วงเวลาบันทึกไฟล์สำหรับรันต่อ (วินาที)</td><td class="v"><span class="w">30 วัน</span>432000<br><span class="w">ทั้งปี</span>864000</td><td><span class="w">30 วัน</span>ทุก 5 วันของเวลาในโมเดล<br><span class="w">ทั้งปี</span>ทุกประมาณ 10 วัน รันทั้งปีแบ่งเป็นช่วง ถ้าไฟดับจะรันต่อจากช่วงล่าสุดที่เสร็จ</td></tr>
+<tr><th scope="row"><code>MapFormat</code></th><td>รูปแบบไฟล์แผนที่</td><td class="v">4</td><td>NetCDF แบบ UGRID สำหรับกริดไม่เป็นระเบียบ</td></tr>
+<tr><th scope="row"><code>NcFormat</code></th><td>รูปแบบไฟล์ NetCDF</td><td class="v">4</td><td>NetCDF-4</td></tr>
+<tr><th scope="row"><code>StatsInterval</code></th><td>ความถี่ของการรายงานความคืบหน้าบนจอ (วินาที)</td><td class="v">3600</td><td>ทุก 1 ชั่วโมงของเวลาในโมเดล</td></tr>
+<tr><th scope="row"><code>FouFile</code></th><td>ไฟล์สั่งวิเคราะห์ฟูเรียร์</td><td class="v">(ว่าง)</td><td>ไม่ใช้</td></tr>
+<tr><th scope="row"><code>ObsFile</code></th><td>ไฟล์ตำแหน่งสถานีที่ให้บันทึกค่า</td><td class="v">stations_<wbr>tidevalid.obs.ini</td><td>สถานีวัดระดับน้ำที่ใช้เทียบผล</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>wind</code></th><td>แผนที่ลม</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>heat_<wbr>fluxes</code></th><td>แผนที่ฟลักซ์ความร้อน</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrihis_<wbr>heat_<wbr>fluxes</code></th><td>ฟลักซ์ความร้อนที่สถานี</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Writepart_<wbr>domain</code></th><td>ไฟล์กริดของแต่ละส่วนที่แบ่งรัน</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>rain</code></th><td>แผนที่ฝน</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrihis_<wbr>rain</code></th><td>ฝนที่สถานี</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>velocity_<wbr>vector</code></th><td>แผนที่ความเร็วน้ำแบบมีทิศทาง</td><td class="v"><span class="w">ทั้งปี</span>1</td><td>บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>velocity_<wbr>magnitude</code></th><td>แผนที่ขนาดความเร็วน้ำ</td><td class="v"><span class="w">ทั้งปี</span>0</td><td>ไม่บันทึก คำนวณจากความเร็วแบบมีทิศทางได้</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>tidal_<wbr>potential</code></th><td>แผนที่แรงดึงดูดที่ทำให้เกิดน้ำขึ้นน้ำลง</td><td class="v"><span class="w">ทั้งปี</span>0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>NcCompression</code></th><td>บีบอัดไฟล์แผนที่หรือไม่</td><td class="v"><span class="w">ทั้งปี</span>1</td><td>บีบอัด</td></tr>
+</tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>การรันต่อ</b> <code>[restart]</code></th></tr>
+<tr><th scope="row"><code>RestartFile</code></th><td>ไฟล์ที่ใช้รันต่อ</td><td class="v">(ว่าง)</td><td>ว่าง คือเริ่มรันใหม่ตั้งแต่ต้น</td></tr>
+</tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>ลมและความกดอากาศ</b> <code>[wind]</code></th></tr>
+<tr><th scope="row"><code>Windhuorzwsbased</code></th><td>ความลึกที่ใช้คิดแรงลมต่อมวลน้ำ</td><td class="v">1</td><td>คิดจากระดับผิวน้ำของช่องกริด</td></tr>
+<tr><th scope="row"><code>ICdtyp</code></th><td>สูตรสัมประสิทธิ์แรงฉุดของลม</td><td class="v">2</td><td>Smith และ Banke แบบกำหนด 2 จุด</td></tr>
+<tr><th scope="row"><code>Cdbreakpoints</code></th><td>สัมประสิทธิ์แรงฉุดของลมที่จุดกำหนด</td><td class="v">0.00063 0.00723</td><td>ค่าระหว่าง 2 จุดเพิ่มเป็นเส้นตรง</td></tr>
+<tr><th scope="row"><code>Windspeedbreakpoints</code></th><td>ความเร็วลมที่จุดกำหนด (ม./วินาที)</td><td class="v">0.0 100.0</td><td>คู่กับค่าในแถวบน</td></tr>
+<tr><th scope="row"><code>Rhoair</code></th><td>ความหนาแน่นของอากาศ (กก./ลบ.ม.)</td><td class="v">1.2</td><td></td></tr>
+<tr><th scope="row"><code>PavBnd</code></th><td>ความกดอากาศเฉลี่ยที่ขอบเปิด (Pa)</td><td class="v">101325.0</td><td>ไม่มีผล เพราะไม่ได้ใส่ข้อมูลความกดอากาศ</td></tr>
+<tr><th scope="row"><code>PavIni</code></th><td>ความกดอากาศเฉลี่ยที่ใช้ปรับระดับน้ำเริ่มต้น (Pa)</td><td class="v">0.0</td><td>ไม่ปรับ</td></tr>
+<tr><th scope="row"><code>Relativewind</code></th><td>หักความเร็วผิวน้ำออกจากความเร็วลมหรือไม่</td><td class="v">0</td><td>ไม่หัก</td></tr>
+<tr><th scope="row"><code>Windpartialdry</code></th><td>ลดแรงลมในช่องที่น้ำท่วมไม่เต็มหรือไม่</td><td class="v">1</td><td>ลด</td></tr>
+</tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>ค่าที่ไม่ได้เขียนไว้ใน MDU</b> โปรแกรมใช้ค่าเริ่มต้นเอง</th></tr>
+<tr><th scope="row"><code>Vicouv</code></th><td>ความหนืดปั่นป่วนแนวราบพื้นฐาน (ตร.ม./วินาที)</td><td class="v">0.1</td><td></td></tr>
+<tr><th scope="row"><code>Dicouv</code></th><td>สัมประสิทธิ์การแพร่แนวราบพื้นฐาน (ตร.ม./วินาที)</td><td class="v">0.1</td><td>ใช้กับความเค็ม</td></tr>
+<tr><th scope="row"><code>Smagorinsky</code></th><td>ค่าคงที่ของสูตรความหนืดปั่นป่วน Smagorinsky</td><td class="v">0.2</td><td>เพิ่มความหนืดในที่ที่กระแสน้ำเปลี่ยนเร็ว</td></tr>
+<tr><th scope="row"><code>TidalForcing</code></th><td>แรงดึงดูดของดวงจันทร์และดวงอาทิตย์ต่อน้ำในพื้นที่โมเดล</td><td class="v">1</td><td>ใช้</td></tr>
+<tr><th scope="row"><code>Rhomean</code></th><td>ความหนาแน่นของน้ำ (กก./ลบ.ม.)</td><td class="v">1000</td><td></td></tr>
+<tr><th scope="row"><code>Ag</code></th><td>ความเร่งโน้มถ่วง (ม./วินาที²)</td><td class="v">9.81</td><td></td></tr>
+<tr><th scope="row"><code>Epshu</code></th><td>ความลึกที่แยกช่องเปียกกับช่องแห้ง (ม.)</td><td class="v">0.0001</td><td>น้ำตื้นกว่า 0.1 มม. ถือว่าแห้ง</td></tr>
+<tr><th scope="row"><code>Teta0</code></th><td>น้ำหนักของก้าวเวลาใหม่ในการคำนวณ</td><td class="v">0.55</td><td>0.5 คือเฉลี่ยก้าวเก่ากับก้าวใหม่ ค่านี้ช่วยให้คำนวณเสถียรขึ้น</td></tr></tbody></table></div>
+<p class="note">คำอธิบายเรียบเรียงจากคำอธิบายตัวแปรที่ D-Flow FM 2027.01 พิมพ์ไว้ในไฟล์บันทึกการรัน</p>
+</main></div></body></html>
