@@ -39,6 +39,8 @@ thead th{font-weight:400;color:var(--mut);vertical-align:bottom;border-color:var
 
 .key .ob{border-radius:50%;width:11px;height:11px;border:0;background:var(--ink)}.key .mo{width:11px;height:11px;border:0;background:var(--mark)}#tide details{margin-top:20px}
 .log{margin:24px 0 0}.log h3{margin:0;font-size:1.0625rem}.log ul{margin:6px 0 0;padding-left:1.2em;max-width:46em}.log li{margin:5px 0}.log li b{font-weight:600}
+h2 .v,summary .v{display:inline-block;margin-right:.45em;padding:0 .4em;border:1px solid currentColor;color:var(--mark);font-weight:700;font-variant-numeric:tabular-nums}
+#vers td:nth-child(2),#vers th:nth-child(2){text-align:left;white-space:normal;min-width:17em}#vers tbody th{min-width:8.5em}#vers tbody b{display:block;font-size:1.0625rem}#vers td,#vers tbody th{vertical-align:top}#vers .now{background:color-mix(in srgb,var(--water) 32%,transparent)}#vers .now th{padding-left:8px}
 details{border-bottom:1px solid var(--rule)}details:first-of-type{border-top:1px solid var(--ink)}
 summary{display:flex;flex-wrap:wrap;gap:0 24px;padding:14px 0 14px 26px;cursor:pointer;position:relative;list-style:none}summary::-webkit-details-marker{display:none}
 summary::before,summary::after{content:"";position:absolute;left:1px;top:27px;width:13px;height:2px;background:var(--mark)}summary::after{left:6.5px;top:21.5px;width:2px;height:13px}details[open]>summary::after{display:none}
@@ -60,47 +62,64 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <noscript><p>หน้านี้ต้องเปิด JavaScript จึงจะแสดงสถานะล่าสุดได้ ผลการทดสอบด้านล่างอ่านได้ตามปกติ</p></noscript>
 <section id="live" aria-label="โมเดลที่กำลังรัน"></section>
 <section id="ml" hidden></section>
-<section id="ver" hidden><h2 id="verh"></h2><p id="verp"></p>
-<table class="duo"><caption id="verc"></caption><thead><tr id="vert"></tr></thead><tbody id="verb"></tbody></table><p class="note" id="vern"></p></section>
 
-<section id="fit"><h2>โมเดลคลาดเคลื่อนเฉลี่ย 0.20 ม. จากค่าวัดจริง ต่ำกว่าเกณฑ์ 0.30 ม.</h2>
-<p>ตรวจ 30 วัน (15 ธ.ค. 2024 – 14 ม.ค. 2025) ด้วย Delft3D FM รุ่น 2027.01 ท้องน้ำและตลิ่งตามผลสำรวจ RMSE, R² และเวลาผ่านครบ 6 สถานี (R² เฉลี่ย 0.94) ส่วนระดับน้ำสูงสุดผ่าน 4 จาก 6 สถานี <span id="mlnote"></span></p>
-<div class="pair"><figure><div id="rmse" class="plot" role="img" aria-label="กราฟ RMSE เฉลี่ย 6 สถานี จากการตรวจ 30 วัน 5 รอบ: 0.44, 0.35, 0.29, 0.20 และ 0.20 เมตร เกณฑ์คือไม่เกิน 0.30 เมตร"></div><figcaption>RMSE (ม.) ยิ่งต่ำยิ่งดี</figcaption></figure>
-<figure><div id="r2" class="plot" role="img" aria-label="กราฟ R² เฉลี่ย 6 สถานี จากการตรวจ 30 วัน 5 รอบ: 0.69, 0.79, 0.88, 0.94 และ 0.94 เกณฑ์คือไม่ต่ำกว่า 0.85"></div><figcaption>R² ยิ่งใกล้ 1 ยิ่งดี</figcaption></figure></div>
-<p class="note">การตรวจ 30 วันช่วงเดียวกัน 5 รอบ เส้นหนาคือค่าเฉลี่ย เส้นบางคือแต่ละสถานี RMSE ตัดค่าเฉลี่ยของแต่ละสถานีออกแล้ว เกณฑ์ยังเป็นข้อเสนอ</p>
-<div class="scroll" tabindex="0" role="region" aria-label="ตารางผลตรวจ 30 วันรอบล่าสุด"><table><thead><tr><th scope="col">สถานี</th><th scope="col">RMSE (ม.)</th><th scope="col">R²</th><th scope="col">ผลต่างระดับสูงสุด (ม.)</th><th scope="col">ช้ากว่าค่าวัด (ชม.)</th></tr></thead><tbody>
-<tr><th scope="row">สะพานกรุงเทพ</th><td>0.19</td><td>0.93</td><td>0.00</td><td>0.4</td></tr>
-<tr><th scope="row">ปากเจ้าพระยา</th><td>0.18</td><td>0.96</td><td>−0.19</td><td>−0.2</td></tr>
-<tr><th scope="row">ท่าจีน</th><td>0.18</td><td>0.95</td><td>−0.32<small>ไม่ผ่าน</small></td><td>−0.1</td></tr>
-<tr><th scope="row">แม่กลอง</th><td>0.19</td><td>0.95</td><td>−0.13</td><td>−0.2</td></tr>
-<tr><th scope="row">บางตะบูน</th><td>0.25</td><td>0.92</td><td>−0.42<small>ไม่ผ่าน</small></td><td>−0.4</td></tr>
-<tr><th scope="row">บางปะกง</th><td>0.18</td><td>0.95</td><td>+0.09</td><td>−0.1</td></tr>
+<section id="vers"><h2>ผลหลักในหน้านี้มาจากโมเดล v6.0</h2>
+<p>ทุกผลมีเลขเวอร์ชันกำกับ เลขหน้าจุดเปลี่ยนเมื่อเปลี่ยนข้อมูลหลักของโมเดล เลขหลังจุดเปลี่ยนเมื่อแก้เฉพาะจุด</p>
+<div class="scroll" tabindex="0" role="region" aria-label="ตารางเวอร์ชันของโมเดล"><table><thead><tr><th scope="col">เวอร์ชัน</th><th scope="col">สิ่งที่เปลี่ยน</th><th scope="col">รันเสร็จ (2026)</th><th scope="col">RMSE (ม.)</th><th scope="col">R²</th><th scope="col">ระดับสูงสุดผ่าน</th></tr></thead><tbody>
+<tr><th scope="row"><b>v6.1</b> แก้ v6.0</th><td>คืนร่องแม่กลองตอนบนที่หายไปใน v6.0</td><td>รอรัน</td><td>–</td><td>–</td><td>–</td></tr>
+<tr class=now><th scope="row"><b>v6.0</b> FABDEM</th><td>พื้นดินฝั่งตะวันตกจาก FABDEM ตลิ่งจากกรมเจ้าท่า เพิ่มคันฝั่งแม่กลอง ปิดน้ำท่า GloFAS</td><td>30 ธ.ค. 19:06</td><td>0.195</td><td>0.944</td><td>5 จาก 6</td></tr>
+<tr><th scope="row"><b>v5.0</b> ผลสำรวจ</th><td>ท้องน้ำและตลิ่งตามผลสำรวจ และเริ่มใช้โปรแกรมรุ่น 2027.01</td><td>29 ธ.ค. 23:17</td><td>0.196</td><td>0.943</td><td>4 จาก 6</td></tr>
+<tr><th scope="row"><b>v4.2</b> คันแม่กลอง</th><td>เพิ่มคันกั้นน้ำเค็มฝั่งแม่กลอง และพื้นดินผสม FABDEM</td><td>29 ธ.ค. 06:18</td><td>0.200</td><td>0.940</td><td>4 จาก 6</td></tr>
+<tr><th scope="row"><b>v4.1</b> ความฝืดริมฝั่ง</th><td>แก้ค่าความฝืดของช่องกริดริมแม่น้ำ</td><td>25 ธ.ค. 20:06</td><td>0.196</td><td>0.940</td><td>3 จาก 6</td></tr>
+<tr><th scope="row"><b>v4.0</b> กริดใหม่</th><td>กริดสี่เหลี่ยมในแม่น้ำ 4 สาย ปรับด้วย ML ชุดใหม่ วิทยานิพนธ์ใช้เวอร์ชันนี้เป็นผลสอบเทียบหลัก</td><td>25 ธ.ค. 11:12</td><td>0.199</td><td>0.939</td><td>3 จาก 6</td></tr>
+<tr><th scope="row"><b>v3.0</b> แก้ความลึก</th><td>แก้ความลึกและความฝืดของอ่าว</td><td>24 ธ.ค. 17:37</td><td>0.287</td><td>0.876</td><td>2 จาก 6</td></tr>
+<tr><th scope="row"><b>v2.0</b> ML รอบแรก</th><td>ปรับค่าด้วย ML ครั้งแรก</td><td>24 ธ.ค. 08:41</td><td>0.353</td><td>0.794</td><td>2 จาก 6</td></tr>
+<tr><th scope="row"><b>v1.0</b> ก่อนปรับ</th><td>ชุดเริ่มต้น ยังไม่ได้ปรับค่า</td><td>23 ธ.ค. 20:31</td><td>0.442</td><td>0.695</td><td>2 จาก 6</td></tr>
+</tbody></table></div>
+<p class="note">ทุกแถวเป็นการตรวจ 30 วันช่วงเดียวกัน RMSE และ R² เฉลี่ย 6 สถานี v6.0 มีร่องแม่กลองตอนบนหายไป น้ำท่วมแถวราชบุรีจึงใช้ไม่ได้ และถนนพระราม 2 ช่วง 6.3 กม. ฝั่งตะวันตกของแม่กลองใช้ความสูงสมมติ 2.0 ม.</p></section>
+
+<section id="fit"><h2><span class="v">v6.0</span>โมเดลคลาดเคลื่อนเฉลี่ย 0.19 ม. จากค่าวัดจริง ต่ำกว่าเกณฑ์ 0.30 ม.</h2>
+<p>ตรวจ 30 วัน (15 ธ.ค. 2024 – 14 ม.ค. 2025) RMSE, R² และเวลาผ่านครบ 6 สถานี (R² เฉลี่ย 0.94) ส่วนระดับน้ำสูงสุดผ่าน 5 จาก 6 สถานี <span id="mlnote"></span></p>
+<div class="pair"><figure><div id="rmse" class="plot" role="img" aria-label="กราฟ RMSE เฉลี่ย 6 สถานี ของโมเดล v1.0 ถึง v6.0: 0.44, 0.35, 0.29, 0.20, 0.20 และ 0.19 เมตร เกณฑ์คือไม่เกิน 0.30 เมตร"></div><figcaption>RMSE (ม.) ยิ่งต่ำยิ่งดี</figcaption></figure>
+<figure><div id="r2" class="plot" role="img" aria-label="กราฟ R² เฉลี่ย 6 สถานี ของโมเดล v1.0 ถึง v6.0: 0.69, 0.79, 0.88, 0.94, 0.94 และ 0.94 เกณฑ์คือไม่ต่ำกว่า 0.85"></div><figcaption>R² ยิ่งใกล้ 1 ยิ่งดี</figcaption></figure></div>
+<p class="note">การตรวจ 30 วันช่วงเดียวกันของ v1.0 ถึง v6.0 เส้นหนาคือค่าเฉลี่ย เส้นบางคือแต่ละสถานี RMSE ตัดค่าเฉลี่ยของแต่ละสถานีออกแล้ว เกณฑ์ยังเป็นข้อเสนอ</p>
+<div class="scroll" tabindex="0" role="region" aria-label="ตารางผลตรวจ 30 วันของ v6.0"><table><thead><tr><th scope="col">สถานี</th><th scope="col">RMSE (ม.)</th><th scope="col">R²</th><th scope="col">ผลต่างระดับสูงสุด (ม.)</th><th scope="col">ช้ากว่าค่าวัด (ชม.)</th></tr></thead><tbody>
+<tr><th scope="row">สะพานกรุงเทพ</th><td>0.19</td><td>0.92</td><td>−0.03</td><td>0.4</td></tr>
+<tr><th scope="row">ปากเจ้าพระยา</th><td>0.18</td><td>0.96</td><td>−0.20</td><td>−0.2</td></tr>
+<tr><th scope="row">ท่าจีน</th><td>0.16</td><td>0.96</td><td>−0.14</td><td>−0.1</td></tr>
+<tr><th scope="row">แม่กลอง</th><td>0.20</td><td>0.95</td><td>−0.09</td><td>−0.2</td></tr>
+<tr><th scope="row">บางตะบูน</th><td>0.25</td><td>0.93</td><td>−0.41<small>ไม่ผ่าน</small></td><td>−0.4</td></tr>
+<tr><th scope="row">บางปะกง</th><td>0.18</td><td>0.95</td><td>+0.13</td><td>−0.1</td></tr>
 <tr class="sum"><th scope="row">เกณฑ์</th><td>≤ 0.30</td><td>≥ 0.85</td><td>ไม่เกิน ±0.20</td><td>ไม่เกิน ±1.0</td></tr></tbody></table></div>
 <p class="note">ผลต่างระดับสูงสุดคือโมเดลลบค่าวัด และรวมความต่างของระดับอ้างอิงแต่ละสถานีด้วย เวลาติดลบคือน้ำในโมเดลมาเร็วกว่าจริง</p></section>
 
-<section id="tide"><h2>แอมพลิจูดน้ำขึ้นน้ำลง: K₁ ใกล้ค่าวัด แต่ M₂ สูงเกินจริงทุกสถานี</h2>
-<p>แยกระดับน้ำ 30 วันของโมเดลและค่าวัดจริงออกเป็นองค์ประกอบด้วยวิธีเดียวกัน K₁ และ O₁ ขึ้นลงวันละครั้ง M₂ และ S₂ ขึ้นลงวันละสองครั้ง โมเดลให้ M₂ สูงกว่าค่าวัด 15–43% ส่วน K₁ ต่างไม่เกิน 12%</p>
+<section id="tide"><h2><span class="v">v6.0</span>แอมพลิจูดน้ำขึ้นน้ำลง: K₁ ใกล้ค่าวัด แต่ M₂ สูงเกินจริงทุกสถานี</h2>
+<p>แยกระดับน้ำ 30 วันของโมเดลและค่าวัดจริงออกเป็นองค์ประกอบด้วยวิธีเดียวกัน K₁ และ O₁ ขึ้นลงวันละครั้ง M₂ และ S₂ ขึ้นลงวันละสองครั้ง โมเดลให้ M₂ สูงกว่าค่าวัด 21–47% ส่วน K₁ ต่างไม่เกิน 9%</p>
 <figure><div id="amp" role="img" aria-label="กราฟแอมพลิจูด O₁ K₁ M₂ S₂ ของโมเดลเทียบค่าวัดจริง 6 สถานี ตัวเลขอยู่ในตารางด้านล่าง"></div>
 <ul class="key"><li><i class="ob"></i>ค่าวัดจริง</li><li><i class="mo"></i>โมเดล</li></ul>
 <figcaption>แอมพลิจูด (ม.) ข้อมูล 30 วันแยก K₁ ออกจาก P₁ และ S₂ ออกจาก K₂ ไม่ได้ จึงรวมเป็นค่าเดียว</figcaption></figure>
 <details><summary><b>ดูเป็นตัวเลข</b><span>ค่าวัดจริง / โมเดล หน่วยเมตร</span></summary><div class="body"><div class="scroll" tabindex="0" role="region" aria-label="ตารางแอมพลิจูด"><table><thead><tr><th scope="col">สถานี</th><th scope="col">O₁</th><th scope="col">K₁</th><th scope="col">M₂</th><th scope="col">S₂</th></tr></thead><tbody>
-<tr><th scope="row">สะพานกรุงเทพ</th><td>0.41 / 0.34</td><td>0.73 / 0.68</td><td>0.37 / 0.47</td><td>0.17 / 0.16</td></tr>
-<tr><th scope="row">ปากเจ้าพระยา</th><td>0.51 / 0.47</td><td>0.87 / 0.89</td><td>0.43 / 0.61</td><td>0.20 / 0.17</td></tr>
-<tr><th scope="row">ท่าจีน</th><td>0.46 / 0.37</td><td>0.80 / 0.71</td><td>0.40 / 0.46</td><td>0.19 / 0.14</td></tr>
-<tr><th scope="row">แม่กลอง</th><td>0.49 / 0.46</td><td>0.84 / 0.87</td><td>0.42 / 0.60</td><td>0.19 / 0.18</td></tr>
-<tr><th scope="row">บางตะบูน</th><td>0.52 / 0.47</td><td>0.85 / 0.91</td><td>0.44 / 0.61</td><td>0.21 / 0.17</td></tr>
-<tr><th scope="row">บางปะกง</th><td>0.48 / 0.41</td><td>0.82 / 0.77</td><td>0.41 / 0.55</td><td>0.19 / 0.17</td></tr></tbody></table></div></div></details></section>
+<tr><th scope="row">สะพานกรุงเทพ</th><td>0.41 / 0.33</td><td>0.73 / 0.66</td><td>0.37 / 0.45</td><td>0.17 / 0.16</td></tr>
+<tr><th scope="row">ปากเจ้าพระยา</th><td>0.51 / 0.47</td><td>0.87 / 0.88</td><td>0.43 / 0.60</td><td>0.20 / 0.17</td></tr>
+<tr><th scope="row">ท่าจีน</th><td>0.46 / 0.39</td><td>0.80 / 0.75</td><td>0.40 / 0.50</td><td>0.19 / 0.16</td></tr>
+<tr><th scope="row">แม่กลอง</th><td>0.49 / 0.47</td><td>0.84 / 0.89</td><td>0.42 / 0.61</td><td>0.19 / 0.19</td></tr>
+<tr><th scope="row">บางตะบูน</th><td>0.52 / 0.48</td><td>0.85 / 0.92</td><td>0.44 / 0.62</td><td>0.21 / 0.17</td></tr>
+<tr><th scope="row">บางปะกง</th><td>0.48 / 0.41</td><td>0.82 / 0.78</td><td>0.41 / 0.55</td><td>0.19 / 0.17</td></tr></tbody></table></div></div></details></section>
 
-<section id="anim30"><h2>ระดับน้ำ 30 วันจากโมเดลรอบเดียวกัน</h2>
-<figure><video controls playsinline preload="none" poster="ml/water_level_30d_2027.jpg" width="1280" height="720" aria-label="อนิเมชันระดับน้ำรายชั่วโมงในอ่าวไทยและแม่น้ำ 4 สาย"><source src="ml/water_level_30d_2027.mp4" type="video/mp4"></video><figcaption>1 วินาทีเท่ากับ 12 ชั่วโมง ไฟล์ขนาด 22 MB (a) อ่าวไทย (b) อ่าวไทยตอนบน (c) เจ้าพระยา (d) ท่าจีน (e) แม่กลอง (f) บางปะกง (g, h) โมเดล (เส้นสีน้ำเงิน) เทียบค่าวัดจริง (จุดดำ) ที่ป้อมพระจุลจอมเกล้าและสะพานกรุงเทพ</figcaption></figure>
-<p class="note">น้ำบนแผ่นดินในภาพเป็นผลจากโมเดลที่ยังอยู่ระหว่างตรวจ ไม่ใช่บันทึกน้ำท่วมจริงหรือการคาดการณ์</p></section>
+<section id="anim30"><h2><span class="v">v6.0</span>อนิเมชันระดับน้ำ 30 วัน</h2>
+<figure><video controls playsinline preload="none" poster="ml/water_level_30d_v6.0.jpg" width="1280" height="720" aria-label="อนิเมชันระดับน้ำรายชั่วโมงของโมเดล v6.0 ในอ่าวไทยและแม่น้ำ 4 สาย"><source src="ml/water_level_30d_v6.0.mp4" type="video/mp4"></video><figcaption>1 วินาทีเท่ากับ 12 ชั่วโมง ไฟล์ขนาด 22 MB (a) อ่าวไทย (b) อ่าวไทยตอนบน (c) เจ้าพระยา (d) ท่าจีน (e) แม่กลอง (f) บางปะกง (g, h) โมเดล (เส้นสีน้ำเงิน) เทียบค่าวัดจริง (จุดดำ) ที่ป้อมพระจุลจอมเกล้าและสะพานกรุงเทพ</figcaption></figure>
+<p class="note">แถบลายขีดคือบริเวณที่ v6.0 ใช้ไม่ได้ เพราะร่องแม่กลองตอนบนหายไปจากกริด v6.1 แก้แล้วและรอรัน น้ำบนแผ่นดินส่วนอื่นเป็นผลจากโมเดลที่ยังอยู่ระหว่างตรวจ ไม่ใช่บันทึกน้ำท่วมจริงหรือการคาดการณ์ และรวมบ่อเลี้ยงสัตว์น้ำกับนาเกลือซึ่งมีน้ำอยู่แล้ว</p></section>
+
+<section id="ver" hidden><h2 id="verh"></h2><p id="verp"></p>
+<table class="duo"><caption id="verc"></caption><thead><tr id="vert"></tr></thead><tbody id="verb"></tbody></table><p class="note" id="vern"></p></section>
 
 <section id="log"><h2>บันทึกการเปลี่ยนแปลง</h2>
 <article class="log"><h3>30 ธันวาคม 2026</h3><ul>
-<li><b>ผลใหม่</b> ตรวจ 30 วันด้วยรุ่น 2027.01 เสร็จแล้ว RMSE เฉลี่ย 0.196 ม. และ R² เฉลี่ย 0.943 ระดับน้ำสูงสุดผ่าน 4 จาก 6 สถานี</li>
-<li><b>ผลใหม่</b> กริดหยาบให้ระดับน้ำต่างจากกริดละเอียดไม่เกิน 0.004 ม. (RMSE ทดสอบ 6 วัน) แต่คำนวณน้อยลงราว 1 ใน 4</li>
-<li><b>เริ่มรัน</b> ตรวจ 30 วันด้วยกริดหยาบ 2 ชุด ชุดหนึ่งปิดน้ำท่าจาก GloFAS ทั้ง 372 จุด เหลือแม่น้ำหลัก 4 สาย</li>
-<li><b>หน้าเว็บ</b> เพิ่มกราฟ R² กราฟแอมพลิจูดน้ำขึ้นน้ำลง อนิเมชันจากผลรอบใหม่ และบันทึกนี้</li></ul></article>
+<li><b>หน้าเว็บ</b> ตั้งเลขเวอร์ชันให้โมเดลทุกชุดที่ตรวจ 30 วัน และเปลี่ยนกราฟ ตาราง และอนิเมชันเป็นผลของ v6.0</li>
+<li><b>v6.0</b> ใช้พื้นดินจาก FABDEM ฝั่งตะวันตกของท่าจีน ตลิ่งจากผลสำรวจของกรมเจ้าท่า คันฝั่งแม่กลองเพิ่ม และกริดแม่กลองละเอียดขึ้น ปิดน้ำท่าจาก GloFAS ทั้ง 372 จุด เหลือแม่น้ำหลัก 4 สาย ระดับน้ำสูงสุดผ่าน 5 จาก 6 สถานี (v5.0 ผ่าน 4)</li>
+<li><b>พบข้อผิดพลาดใน v6.0</b> ร่องแม่กลองเหนือ 13.81° น. ถูกถมด้วยพื้นดิน FABDEM น้ำท่าจึงล้นบนแผ่นดินแถวราชบุรี แก้แล้วเป็น v6.1 และลองรัน 1 วันผ่าน ยังไม่ได้ตรวจ 30 วัน</li>
+<li><b>ทดสอบบน v6.0</b> ความฝืดของแผ่นดินตามการใช้ที่ดินของกรมพัฒนาที่ดิน 6 วัน</li>
+<li><b>ผลใหม่</b> กริดหยาบให้ระดับน้ำต่างจากกริดละเอียดไม่เกิน 0.004 ม. (RMSE ทดสอบ 6 วัน) แต่คำนวณน้อยลงราว 1 ใน 4 v6.0 จึงใช้กริดนี้ต่อ</li></ul></article>
 <article class="log"><h3>29 ธันวาคม 2026</h3><ul>
 <li><b>รุ่นใหม่</b> ติดตั้ง Delft3D FM 2027.01 แล้วเทียบกับรุ่นเดิมด้วยชุดเดียวกัน ก่อนใช้รันต่อ</li>
 <li><b>เพิ่ม</b> ระดับตลิ่งจากหน้าตัดสำรวจของท่าจีนและบางปะกง และท้องน้ำจากผลหยั่งความลึกใน 4 แม่น้ำ</li>
@@ -109,30 +128,38 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <li><b>แก้</b> ช่องกริดเล็กที่ปากแม่น้ำ 8 จุด ซึ่งทำให้รันช้า</li>
 <li><b>แก้</b> กริดหยาบ: เติมแม่กลองตอนบนที่หายไป และปิดช่องตลิ่งขาด 322 ม. ที่บางกระเจ้า</li></ul></article>
 <article class="log"><h3>ยังไม่เรียบร้อย</h3><ul>
-<li>ระดับน้ำสูงสุดยังต่ำกว่าจริง 0.32 ม. ที่ท่าจีน และ 0.42 ม. ที่บางตะบูน</li>
+<li>ระดับน้ำสูงสุดที่บางตะบูนยังต่ำกว่าจริง 0.41 ม.</li>
 <li>M₂ สูงเกินจริงทุกสถานี</li>
-<li>พื้นที่ฝั่งตะวันตกของท่าจีนยังใช้เป็นแผนที่น้ำท่วมไม่ได้</li>
-<li>ค่าความฝืดยังเป็นชุดที่ปรับกับท้องน้ำเดิม</li></ul></article></section>
+<li>พื้นที่ฝั่งตะวันตกของท่าจีนยังใช้เป็นแผนที่น้ำท่วมไม่ได้ FABDEM สูงกว่าดาวเทียม ICESat-2 ราว 0.5 ม. น้ำท่วมในโมเดลจึงอาจน้อยกว่าจริง</li>
+<li>ค่าความฝืดของแม่น้ำยังเป็นชุดที่ปรับกับท้องน้ำเดิมใน v4.0</li></ul></article></section>
 
 <section id="rec"><h2>บันทึกการทดสอบก่อนหน้า</h2><p class="mut">ผลจากรอบก่อน ๆ ที่นำมาสู่รอบล่าสุดด้านบน</p>
-<details id="quad4res"><summary><b>กริดสี่เหลี่ยมในแม่น้ำ 4 สาย</b><span>ทดสอบ 6 วัน RMSE ผ่านครบ 5 สถานี</span></summary><div class="body"><p>เทียบกับค่าวัดจริงช่วง 8–11 พ.ย. 2024 RMSE อยู่ในเกณฑ์ (ไม่เกิน 0.30 ม.) ครบทั้ง 5 สถานี ส่วนระดับน้ำสูงสุดยังไม่ผ่านที่บางปะกง (สูงไป 0.26 ม.) สำหรับท่าจีน โมเดลต่ำกว่าค่าวัดราว 0.12 ม. เมื่อไม่นับค่าวัดที่โดดขึ้นผิดปกติ 1 จุด (8 พ.ย. 11:00 น.) ผลตรวจ 30 วันของกริดนี้หลังปรับด้วย ML อยู่ในหัวข้อด้านบน</p>
+<details id="v5"><summary><b>v5.0 ท้องน้ำและตลิ่งตามผลสำรวจ</b><span>ตรวจ 30 วัน RMSE เฉลี่ย 0.20 ม. ระดับน้ำสูงสุดผ่าน 4 จาก 6 สถานี</span></summary><div class="body"><div class="scroll" tabindex="0" role="region" aria-label="ตารางผลตรวจ 30 วันของ v5.0"><table><thead><tr><th scope="col">สถานี</th><th scope="col">RMSE (ม.)</th><th scope="col">R²</th><th scope="col">ผลต่างระดับสูงสุด (ม.)</th><th scope="col">ช้ากว่าค่าวัด (ชม.)</th></tr></thead><tbody>
+<tr><th scope="row">สะพานกรุงเทพ</th><td>0.19</td><td>0.93</td><td>0.00</td><td>0.4</td></tr>
+<tr><th scope="row">ปากเจ้าพระยา</th><td>0.18</td><td>0.96</td><td>−0.19</td><td>−0.2</td></tr>
+<tr><th scope="row">ท่าจีน</th><td>0.18</td><td>0.95</td><td>−0.32<small>ไม่ผ่าน</small></td><td>−0.1</td></tr>
+<tr><th scope="row">แม่กลอง</th><td>0.19</td><td>0.95</td><td>−0.13</td><td>−0.2</td></tr>
+<tr><th scope="row">บางตะบูน</th><td>0.25</td><td>0.92</td><td>−0.42<small>ไม่ผ่าน</small></td><td>−0.4</td></tr>
+<tr><th scope="row">บางปะกง</th><td>0.18</td><td>0.95</td><td>+0.09</td><td>−0.1</td></tr></tbody></table></div>
+<figure><video controls playsinline preload="none" poster="ml/water_level_30d_2027.jpg" width="1280" height="720" aria-label="อนิเมชันระดับน้ำรายชั่วโมงของโมเดล v5.0 ในอ่าวไทยและแม่น้ำ 4 สาย"><source src="ml/water_level_30d_2027.mp4" type="video/mp4"></video><figcaption>1 วินาทีเท่ากับ 12 ชั่วโมง ไฟล์ขนาด 22 MB (a) อ่าวไทย (b) อ่าวไทยตอนบน (c) เจ้าพระยา (d) ท่าจีน (e) แม่กลอง (f) บางปะกง (g, h) โมเดล (เส้นสีน้ำเงิน) เทียบค่าวัดจริง (จุดดำ) ที่ป้อมพระจุลจอมเกล้าและสะพานกรุงเทพ</figcaption></figure></div></details>
+<details id="quad4res"><summary><b>กริดสี่เหลี่ยมในแม่น้ำ 4 สาย</b><span>กริดที่ต่อมาใช้ใน v4.0 ทดสอบ 6 วัน RMSE ผ่านครบ 5 สถานี</span></summary><div class="body"><p>เทียบกับค่าวัดจริงช่วง 8–11 พ.ย. 2024 RMSE อยู่ในเกณฑ์ (ไม่เกิน 0.30 ม.) ครบทั้ง 5 สถานี ส่วนระดับน้ำสูงสุดยังไม่ผ่านที่บางปะกง (สูงไป 0.26 ม.) สำหรับท่าจีน โมเดลต่ำกว่าค่าวัดราว 0.12 ม. เมื่อไม่นับค่าวัดที่โดดขึ้นผิดปกติ 1 จุด (8 พ.ย. 11:00 น.) ผลตรวจ 30 วันของกริดนี้หลังปรับด้วย ML อยู่ในหัวข้อด้านบน</p>
 <div class="scroll" tabindex="0" role="region" aria-label="ตารางผลทดสอบกริดสี่เหลี่ยม"><table><thead><tr><th scope="col">สถานี (กริดเดิม → กริดนี้)</th><th scope="col">RMSE (ม.)</th><th scope="col">R² กริดนี้</th></tr></thead><tbody><tr><th scope="row">ปากเจ้าพระยา</th><td>0.25 → 0.26</td><td>0.91</td></tr><tr><th scope="row">สะพานกรุงเทพ</th><td>0.36 → 0.24</td><td>0.86</td></tr><tr><th scope="row">ท่าจีน</th><td>0.24 → 0.21</td><td>0.92</td></tr><tr><th scope="row">แม่กลอง</th><td>0.26 → 0.26</td><td>0.90</td></tr><tr><th scope="row">บางปะกง</th><td>0.42 → 0.27</td><td>0.89</td></tr></tbody></table></div>
 <p class="note">ML รอบใหม่ใช้กริดนี้ โดยปรับเฉพาะความเสียดทานของอ่าวและแม่น้ำแต่ละสาย กับน้ำขึ้นน้ำลงที่ขอบทะเลเล็กน้อย ไม่ปรับความลึก ค่า RMSE ตัดค่าเฉลี่ยของแต่ละสถานีออกแล้ว</p></div></details>
-<details id="dikeres"><summary><b>ความสูงคันกั้นน้ำและตลิ่ง</b><span>ทดสอบ 6 วัน พื้นที่ท่วมลดจาก 1,599 เหลือ 641 ตร.กม.</span></summary><div class="body"><p>ทดสอบ 6 วันช่วง พ.ย. 2024 ที่ระดับทะเลปัจจุบัน เมื่อยกคันริมทะเลเป็น 2.0 ม. น้ำท่วมนอกคันพระราชดำริฝั่งตะวันออกเกือบหมดไป แต่พื้นที่ด้านในยังท่วม 296 ตร.กม. เมื่อยกตลิ่งเจ้าพระยาฝั่งตะวันออกเป็น 2.0 ม. ด้วย ส่วนนี้เหลือ 18 ตร.กม. แสดงว่าน้ำด้านในล้นมาจากแม่น้ำเป็นหลัก</p>
+<details id="dikeres"><summary><b>ความสูงคันกั้นน้ำและตลิ่ง</b><span>ก่อน v4.0 ทดสอบ 6 วัน พื้นที่ท่วมลดจาก 1,599 เหลือ 641 ตร.กม.</span></summary><div class="body"><p>ทดสอบ 6 วันช่วง พ.ย. 2024 ที่ระดับทะเลปัจจุบัน เมื่อยกคันริมทะเลเป็น 2.0 ม. น้ำท่วมนอกคันพระราชดำริฝั่งตะวันออกเกือบหมดไป แต่พื้นที่ด้านในยังท่วม 296 ตร.กม. เมื่อยกตลิ่งเจ้าพระยาฝั่งตะวันออกเป็น 2.0 ม. ด้วย ส่วนนี้เหลือ 18 ตร.กม. แสดงว่าน้ำด้านในล้นมาจากแม่น้ำเป็นหลัก</p>
 <div class="scroll" tabindex="0" role="region" aria-label="ตารางพื้นที่น้ำท่วมตามความสูงคัน"><table><thead><tr><th scope="col">พื้นที่ท่วมในโมเดล (ตร.กม.)</th><th scope="col">ที่ราบทั้งหมด</th><th scope="col">ตะวันออกของคันพระราชดำริ</th><th scope="col">ด้านในคันพระราชดำริ</th><th scope="col">พระสมุทรเจดีย์และธนบุรี</th></tr></thead><tbody><tr><th scope="row">ความสูงคันในโมเดลปัจจุบัน</th><td>1,599</td><td>539</td><td>380</td><td>397</td></tr><tr><th scope="row">คันริมทะเลอย่างน้อย 1.5 ม.</th><td>1,284</td><td>269</td><td>341</td><td>394</td></tr><tr><th scope="row">คันริมทะเลอย่างน้อย 2.0 ม.</th><td>1,003</td><td>39</td><td>296</td><td>389</td></tr><tr><th scope="row">คันริมทะเลอย่างน้อย 2.5 ม.</th><td>999</td><td>36</td><td>295</td><td>389</td></tr><tr class="sum"><th scope="row">คันริมทะเล 2.0 ม. + ตลิ่งเจ้าพระยาฝั่งตะวันออก 2.0 ม.</th><td>641</td><td>28</td><td>18</td><td>335</td></tr></tbody></table></div>
 <p class="note">นับพื้นดินที่น้ำลึกเกิน 0.1 ม. ใน 48 ชั่วโมงสุดท้าย ความสูง 1.5–2.5 ม. เป็นค่าสมมติเพื่อหาสาเหตุ ไม่ใช่ความสูงคันจริง และผลนี้ไม่ใช่แผนที่น้ำท่วมจริงหรือการคาดการณ์ ระดับน้ำที่สถานีวัดแทบไม่เปลี่ยน (RMSE เฉลี่ย 0.300 ม. ทุกแบบ)</p>
 <figure><img src="ml/bank_flood_map.png" width="1300" height="1708" loading="lazy" alt="แผนที่ความลึกน้ำท่วมสูงสุดในโมเดล 3 แบบ"><figcaption>ความลึกน้ำท่วมสูงสุดในโมเดล (a) ความสูงคันปัจจุบัน (b) ยกคันริมทะเลเป็น 2.0 ม. (c) ยกตลิ่งเจ้าพระยาฝั่งตะวันออกเป็น 2.0 ม. ด้วย</figcaption></figure></div></details>
-<details id="check30res"><summary><b>แก้ความลึกและความฝืดของอ่าว</b><span>ตรวจ 30 วัน RMSE เฉลี่ยลดจาก 0.35 เหลือ 0.29 ม.</span></summary><div class="body"><p><strong>ดีขึ้นมาก แต่ยังไม่ผ่านเกณฑ์ครบ</strong></p>
+<details id="check30res"><summary><b>v3.0 แก้ความลึกและความฝืดของอ่าว</b><span>ตรวจ 30 วัน RMSE เฉลี่ยลดจาก 0.35 เหลือ 0.29 ม.</span></summary><div class="body"><p><strong>ดีขึ้นมาก แต่ยังไม่ผ่านเกณฑ์ครบ</strong></p>
 <p>เทียบกับค่าวัดจริง 6 สถานี ช่วง 15 ธ.ค. 2024 – 13 ม.ค. 2025 RMSE เฉลี่ยลดจาก 0.35 เหลือ 0.29 ม. และน้ำมาช้ากว่าจริงเฉลี่ย 0.7 ชั่วโมง จากเดิม 1.3 ชั่วโมง ผ่านเกณฑ์ RMSE, R² และเวลา 5 จาก 6 สถานี ที่ยังไม่ผ่านคือสะพานกรุงเทพในแม่น้ำเจ้าพระยา ส่วนระดับน้ำสูงสุดยังต่ำกว่าจริง 0.34–0.45 ม. ใน 4 สถานี</p>
 <div class="scroll" tabindex="0" role="region" aria-label="ตารางผลตรวจ 30 วัน"><table><thead><tr><th scope="col">สถานี (รอบ ML → รอบนี้)</th><th scope="col">RMSE (ม.)</th><th scope="col">R²</th><th scope="col">ผลต่างระดับสูงสุด (ม.)</th><th scope="col">ช้ากว่าค่าวัด (ชม.)</th></tr></thead><tbody><tr><th scope="row">เจ้าพระยา</th><td>0.35 → 0.39</td><td>0.74 → 0.74</td><td>−0.31 → −0.39</td><td>1.5 → 1.3</td></tr><tr><th scope="row">ปากเจ้าพระยา</th><td>0.30 → 0.25</td><td>0.87 → 0.92</td><td>−0.34 → −0.39</td><td>1.0 → 0.5</td></tr><tr><th scope="row">ท่าจีน</th><td>0.28 → 0.30</td><td>0.88 → 0.90</td><td>−0.28 → −0.34</td><td>1.0 → 0.6</td></tr><tr><th scope="row">แม่กลอง</th><td>0.42 → 0.25</td><td>0.73 → 0.90</td><td>−0.12 → −0.13</td><td>1.6 → 0.6</td></tr><tr><th scope="row">บางตะบูน</th><td>0.41 → 0.26</td><td>0.76 → 0.91</td><td>−0.39 → −0.45</td><td>1.4 → 0.4</td></tr><tr><th scope="row">บางปะกง</th><td>0.37 → 0.28</td><td>0.78 → 0.88</td><td>+0.01 → +0.01</td><td>1.4 → 0.7</td></tr><tr class="sum"><th scope="row">เฉลี่ย 6 สถานี</th><td>0.35 → 0.29</td><td>0.79 → 0.88</td><td>0.24 → 0.29 (ขนาด)</td><td>1.3 → 0.7</td></tr><tr class="sum"><th scope="row">เกณฑ์</th><td>≤ 0.30</td><td>≥ 0.85</td><td>ไม่เกิน ±0.20</td><td>≤ 1.0</td></tr></tbody></table></div>
 <p class="note">รอบนี้ต่างจากรอบ ML ทั้งความลึกและค่าความฝืดของอ่าวไทยตอนบน (แมนนิง 0.023 → 0.014) ผลทดสอบ 6 วันชี้ว่า RMSE ที่ลดลงน่าจะมาจากค่าความฝืดเป็นหลัก ค่า RMSE ตัดค่าเฉลี่ยของแต่ละสถานีออกแล้ว ส่วนผลต่างระดับสูงสุดไม่ได้ตัด จึงรวมความต่างของระดับอ้างอิงแต่ละสถานีด้วย เกณฑ์ยังเป็นข้อเสนอ</p>
 <figure><img src="ml/check30_gulf.png" width="1300" height="1538" loading="lazy" alt="กราฟระดับน้ำ 6 สถานี เทียบค่าวัดจริงกับโมเดล 2 รอบ พร้อมค่า RMSE และเวลาที่ช้ากว่าจริง"><figcaption>ระดับน้ำวันที่ 15–19 ธ.ค. 2024 จุดดำคือค่าวัดจริง สีเทา: ความลึกร่องน้ำจาก ML สีเขียว: ความลึกจากเอกสาร แก้ความลึกทั้งอ่าว และลดความฝืด (g) RMSE (h) เวลาที่โมเดลช้ากว่าจริง เส้นประคือเกณฑ์</figcaption></figure></div></details>
-<details id="depthres"><summary><b>ความลึกและน้ำขึ้นน้ำลง</b><span>ทดสอบ 6 วัน RMSE เฉลี่ยลดจาก 0.354 เหลือ 0.301 ม.</span></summary><div class="body"><p><strong>ดีขึ้น แต่ยังไม่ผ่านเกณฑ์ครบทุกสถานี</strong></p>
+<details id="depthres"><summary><b>ความลึกและน้ำขึ้นน้ำลง</b><span>ก่อน v3.0 ทดสอบ 6 วัน RMSE เฉลี่ยลดจาก 0.354 เหลือ 0.301 ม.</span></summary><div class="body"><p><strong>ดีขึ้น แต่ยังไม่ผ่านเกณฑ์ครบทุกสถานี</strong></p>
 <p>ทดสอบ 6 วัน เทียบกับค่าวัดจริง 5 สถานี ช่วง 8–11 พ.ย. 2024 เมื่อใช้ความลึกร่องน้ำจากเอกสาร RMSE เฉลี่ยคือ 0.354 ม. ถ้าแก้ความลึกทั้งอ่าวด้วยจะเหลือ 0.301 ม. หรือถ้าปรับน้ำขึ้นน้ำลงที่ขอบโมเดลแทนจะเหลือ 0.303 ม. (ความลึกร่องน้ำจาก ML ได้ 0.308 ม.) ทั้งนี้น้ำในโมเดลที่แก้ความลึกทั้งอ่าวยังมาช้ากว่าจริงราว 1 ชั่วโมง และน้ำลงไม่ต่ำพอใน 4 จาก 5 สถานี ผลตรวจ 30 วันอยู่ในหัวข้อด้านบน</p>
 <div class="scroll" tabindex="0" role="region" aria-label="ตารางผลทดสอบความลึก 6 วัน"><table><thead><tr><th scope="col">RMSE (ม.)</th><th scope="col">เจ้าพระยา</th><th scope="col">ปากเจ้าพระยา</th><th scope="col">ท่าจีน</th><th scope="col">แม่กลอง</th><th scope="col">บางปะกง</th><th scope="col">เฉลี่ย</th><th scope="col">R² เฉลี่ย</th><th scope="col">ช้ากว่าจริง (ชม.)</th></tr></thead><tbody><tr><th scope="row">ความลึกร่องน้ำจาก ML</th><td>0.28</td><td>0.31</td><td>0.25</td><td>0.36</td><td>0.34</td><td>0.308</td><td>0.83</td><td>1.2</td></tr><tr><th scope="row">ความลึกร่องน้ำจากเอกสาร</th><td>0.36</td><td>0.35</td><td>0.31</td><td>0.36</td><td>0.38</td><td>0.354</td><td>0.78</td><td>1.4</td></tr><tr><th scope="row">เอกสาร + ปรับน้ำขึ้นน้ำลง</th><td>0.32</td><td>0.29</td><td>0.26</td><td>0.32</td><td>0.33</td><td>0.303</td><td>0.85</td><td>1.0</td></tr><tr class="sum"><th scope="row">เอกสาร + แก้ความลึกทั้งอ่าว</th><td>0.32</td><td>0.30</td><td>0.26</td><td>0.30</td><td>0.33</td><td>0.301</td><td>0.85</td><td>1.0</td></tr><tr class="sum"><th scope="row">เกณฑ์</th><td>≤ 0.30</td><td>≤ 0.30</td><td>≤ 0.30</td><td>≤ 0.30</td><td>≤ 0.30</td><td>≤ 0.30</td><td>≥ 0.85</td><td>≤ 1.0</td></tr></tbody></table></div>
 <p class="note">ค่า RMSE ตัดค่าเฉลี่ยของแต่ละสถานีออกแล้ว สองแถวที่มี + แยกกันทดสอบ แถวแก้ความลึกทั้งอ่าวไม่ได้ปรับน้ำขึ้นน้ำลง เกณฑ์ยังเป็นข้อเสนอและใช้กับผล 30 วัน จึงยังตัดสินจากตารางนี้ไม่ได้</p>
 <figure><img src="ml/depth_test.png" width="1300" height="1318" loading="lazy" alt="กราฟระดับน้ำ 5 สถานี เทียบค่าวัดจริงกับโมเดล 4 แบบ และค่า RMSE ของแต่ละสถานี"><figcaption>ระดับน้ำวันที่ 8–10 พ.ย. 2024 จุดดำคือค่าวัดจริง สีเทา: ความลึกจาก ML สีน้ำเงิน: ความลึกจากเอกสาร สีส้ม: ความลึกจากเอกสารและปรับน้ำขึ้นน้ำลง สีเขียว: ความลึกจากเอกสารและแก้ความลึกทั้งอ่าว</figcaption></figure></div></details>
-<details id="mlres"><summary><b>ปรับด้วย ML รอบแรก</b><span>ตรวจ 30 วัน RMSE เฉลี่ยลดจาก 0.44 เหลือ 0.35 ม.</span></summary><div class="body"><p><strong>ดีขึ้น แต่ยังไม่ผ่านเกณฑ์</strong></p>
+<details id="mlres"><summary><b>v2.0 ปรับด้วย ML รอบแรก</b><span>ตรวจ 30 วัน RMSE เฉลี่ยลดจาก 0.44 เหลือ 0.35 ม.</span></summary><div class="body"><p><strong>ดีขึ้น แต่ยังไม่ผ่านเกณฑ์</strong></p>
 <p>เทียบระดับน้ำจากโมเดลกับค่าวัดจริง 6 สถานี ช่วง 15 ธ.ค. 2024 – 13 ม.ค. 2025 ซึ่งไม่ได้ใช้ปรับค่า RMSE เฉลี่ยลดจาก 0.44 เหลือ 0.35 ม. แต่น้ำขึ้นสูงสุดยังต่ำกว่าจริง 0.28–0.39 ม. ใน 4 สถานี ผลนี้เป็นผลเบื้องต้น ยังไม่ใช้กับกรณีอนาคต</p>
 <div class="scroll" tabindex="0" role="region" aria-label="ตารางผลก่อนและหลังใช้ ML"><table><thead><tr><th scope="col">สถานี</th><th scope="col">RMSE (ม.)</th><th scope="col">R²</th><th scope="col">ผลต่างระดับสูงสุด (ม.)</th><th scope="col">ช้ากว่าค่าวัด (ชม.)</th></tr></thead><tbody><tr><th scope="row">เจ้าพระยา</th><td>0.42 → 0.35</td><td>0.66 → 0.74</td><td>−0.37 → −0.31</td><td>1.8 → 1.5</td></tr><tr><th scope="row">ปากเจ้าพระยา</th><td>0.32 → 0.30</td><td>0.85 → 0.87</td><td>−0.38 → −0.34</td><td>1.1 → 1.0</td></tr><tr><th scope="row">ท่าจีน</th><td>0.56 → 0.28</td><td>0.59 → 0.88</td><td>−0.53 → −0.28</td><td>2.1 → 1.0</td></tr><tr><th scope="row">แม่กลอง</th><td>0.50 → 0.42</td><td>0.62 → 0.73</td><td>−0.12 → −0.12</td><td>1.8 → 1.6</td></tr><tr><th scope="row">บางตะบูน</th><td>0.41 → 0.41</td><td>0.76 → 0.76</td><td>−0.38 → −0.39</td><td>1.4 → 1.4</td></tr><tr><th scope="row">บางปะกง</th><td>0.44 → 0.37</td><td>0.68 → 0.78</td><td>−0.05 → 0.01</td><td>1.8 → 1.4</td></tr><tr class="sum"><th scope="row">เฉลี่ย</th><td>0.44 → 0.35</td><td>0.69 → 0.79</td><td>−0.30 → −0.24</td><td>1.7 → 1.3</td></tr><tr class="sum"><th scope="row">เกณฑ์</th><td>≤ 0.30</td><td>≥ 0.85</td><td>ไม่เกิน ±0.20</td><td>≤ 1.0</td></tr></tbody></table></div>
 <p class="note">ตัวเลขคือ ก่อน → หลังใช้ ML ค่า RMSE ตัดค่าเฉลี่ยของแต่ละสถานีออกแล้ว ผลต่างระดับสูงสุดคือโมเดลลบค่าวัด เกณฑ์ยังเป็นข้อเสนอ</p>
@@ -188,10 +215,10 @@ function ver(){const c=D.compare,s=$('ver');s.hidden=!c;if(!c)return;const r=c.r
    if(w[1])d.append(el('small',w[1]));if(w[2]!=null){const m=el('div',null,'bar'),f=el('i');f.style.width=w[2]+'%';m.append(f);d.append(m)}v.append(d)}
   R.push(l,v)}
  $('verb').replaceChildren(...R)}
-// The five 30-day checks, same gauges and period: Bangkok Bridge, river mouth, Tha Chin, Mae Klong, Bang Tabun, Bang Pakong (check30_rounds.csv)
-const ROUND=['ก่อน|ปรับ','ML|รอบแรก','แก้|ความลึก','กริดใหม่|+ ML','ตลิ่ง|สำรวจ'],ST=['สะพานกรุงเทพ','ปากเจ้าพระยา','ท่าจีน','แม่กลอง','บางตะบูน','บางปะกง'],NS='http://www.w3.org/2000/svg';
-const CH=[{id:'rmse',lo:0,hi:.6,tick:[0,.2,.4,.6],lim:.3,V:[[0.418, 0.354, 0.389, 0.224, 0.185], [0.32, 0.296, 0.253, 0.176, 0.185], [0.565, 0.276, 0.297, 0.185, 0.176], [0.496, 0.417, 0.25, 0.181, 0.193], [0.408, 0.408, 0.257, 0.249, 0.251], [0.445, 0.366, 0.277, 0.179, 0.184]]},{id:'r2',lo:.5,hi:1,tick:[.5,.6,.7,.8,.9,1],lim:.85,V:[[0.661, 0.744, 0.745, 0.907, 0.929], [0.851, 0.871, 0.921, 0.958, 0.957], [0.594, 0.877, 0.902, 0.95, 0.951], [0.618, 0.727, 0.902, 0.949, 0.953], [0.764, 0.764, 0.906, 0.923, 0.922], [0.681, 0.781, 0.88, 0.949, 0.946]]}];
-const AMP={"O1": [[0.41, 0.34], [0.51, 0.47], [0.46, 0.37], [0.49, 0.46], [0.52, 0.47], [0.48, 0.41]], "K1": [[0.73, 0.68], [0.87, 0.89], [0.8, 0.71], [0.84, 0.87], [0.85, 0.91], [0.82, 0.77]], "M2": [[0.37, 0.47], [0.43, 0.61], [0.4, 0.46], [0.42, 0.6], [0.44, 0.61], [0.41, 0.55]], "S2": [[0.17, 0.16], [0.2, 0.17], [0.19, 0.14], [0.19, 0.18], [0.21, 0.17], [0.19, 0.17]]};
+// The 30-day checks of v1.0 to v6.0, same gauges and period: Bangkok Bridge, river mouth, Tha Chin, Mae Klong, Bang Tabun, Bang Pakong (check30_rounds.csv)
+const ROUND=['v1.0|ก่อนปรับ','v2.0|ML','v3.0|ความลึก','v4.0|กริดใหม่','v5.0|สำรวจ','v6.0|FABDEM'],ST=['สะพานกรุงเทพ','ปากเจ้าพระยา','ท่าจีน','แม่กลอง','บางตะบูน','บางปะกง'],NS='http://www.w3.org/2000/svg';
+const CH=[{id:'rmse',lo:0,hi:.6,tick:[0,.2,.4,.6],lim:.3,V:[[0.418, 0.354, 0.389, 0.224, 0.185, 0.193], [0.32, 0.296, 0.253, 0.176, 0.185, 0.179], [0.565, 0.276, 0.297, 0.185, 0.176, 0.162], [0.496, 0.417, 0.25, 0.181, 0.193, 0.202], [0.408, 0.408, 0.257, 0.249, 0.251, 0.25], [0.445, 0.366, 0.277, 0.179, 0.184, 0.182]]},{id:'r2',lo:.5,hi:1,tick:[.5,.6,.7,.8,.9,1],lim:.85,V:[[0.661, 0.744, 0.745, 0.907, 0.929, 0.922], [0.851, 0.871, 0.921, 0.958, 0.957, 0.958], [0.594, 0.877, 0.902, 0.95, 0.951, 0.955], [0.618, 0.727, 0.902, 0.949, 0.953, 0.954], [0.764, 0.764, 0.906, 0.923, 0.922, 0.925], [0.681, 0.781, 0.88, 0.949, 0.946, 0.947]]}];
+const AMP={"O1": [[0.41, 0.33], [0.51, 0.47], [0.46, 0.39], [0.49, 0.47], [0.52, 0.48], [0.48, 0.41]], "K1": [[0.73, 0.66], [0.87, 0.88], [0.8, 0.75], [0.84, 0.89], [0.85, 0.92], [0.82, 0.78]], "M2": [[0.37, 0.45], [0.43, 0.6], [0.4, 0.5], [0.42, 0.61], [0.44, 0.62], [0.41, 0.55]], "S2": [[0.17, 0.16], [0.2, 0.17], [0.19, 0.16], [0.19, 0.19], [0.21, 0.17], [0.19, 0.17]]};
 function pen(c,W,H){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('height',H);c.replaceChildren(s);return(n,a,x)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;s.append(e);return e}}
 function chart({id,lo,hi,tick,lim,V}){const c=$(id),W=c.clientWidth,H=c.clientHeight,l=34,r=78,t=14,b=46,n=ROUND.length,X=i=>l+20+i*(W-l-r-20)/(n-1),Y=v=>t+(H-t-b)*(1-(v-lo)/(hi-lo));if(!W)return;const add=pen(c,W,H);
  const path=v=>v.map((y,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1)).join(''),M=ROUND.map((_,i)=>V.reduce((a,v)=>a+v[i],0)/V.length);
@@ -200,7 +227,7 @@ function chart({id,lo,hi,tick,lim,V}){const c=$(id),W=c.clientWidth,H=c.clientHe
  add('line',{x1:l,x2:W-r,y1:Y(lim),y2:Y(lim),stroke:'var(--mark)','stroke-width':1.5,'stroke-dasharray':'6 4'});add('text',{x:W-r+10,y:Y(lim)+4,fill:'var(--ink)'},'เกณฑ์ '+lim.toFixed(2));
  add('path',{d:path(M),fill:'none',stroke:'var(--ink)','stroke-width':3});
  M.forEach((v,i)=>{const g=add('circle',{cx:X(i),cy:Y(v),r:5,fill:'var(--ink)',stroke:'var(--paper)','stroke-width':2}),q=document.createElementNS(NS,'title');q.textContent=`${ROUND[i].replace('|',' ')} เฉลี่ย ${v.toFixed(2)}: `+ST.map((k,j)=>`${k} ${V[j][i].toFixed(2)}`).join(', ');g.append(q);
-  if(i<n-2)add('text',{x:X(i)+(id=='rmse'?8:0),y:Y(v)-(id=='rmse'?9:12),'text-anchor':id=='rmse'?'start':'end','font-weight':700,fill:'var(--ink)',stroke:'var(--paper)','stroke-width':4,'paint-order':'stroke'},v.toFixed(2));ROUND[i].split('|').forEach((w,k)=>add('text',{x:X(i),y:H-26+k*17,'text-anchor':'middle',fill:'var(--mut)'},w))});
+  if(i<n-2)add('text',{x:X(i)+(id=='rmse'?8:0),y:Y(v)-(id=='rmse'?9:12),'text-anchor':id=='rmse'?'start':'end','font-weight':700,fill:'var(--ink)',stroke:'var(--paper)','stroke-width':4,'paint-order':'stroke'},v.toFixed(2));ROUND[i].split('|').forEach((w,k)=>(!k||X(1)-X(0)>54)&&add('text',{x:X(i),y:H-26+k*17,'text-anchor':'middle',fill:'var(--mut)'},w))});
  add('text',{x:X(n-1)+12,y:Y(M[n-1])+4,'font-weight':700,fill:'var(--ink)'},'เฉลี่ย '+M[n-1].toFixed(2))}
 function amp(){const c=$('amp'),W=c.clientWidth;if(!W)return;const two=W<600,nc=two?2:4,l=96,g=20,ph=6*24+12,rh=ph+58,w=(W-l-g*(nc-1)-8)/nc,H=rh*(4/nc)-10,add=pen(c,W,H);
  Object.entries(AMP).forEach(([k,v],i)=>{const x0=l+(i%nc)*(w+g),y0=26+Math.floor(i/nc)*rh,X=a=>x0+w*a;add('text',{x:x0,y:y0-9,'font-weight':700,fill:'var(--ink)'},k[0]+(k[1]=='1'?'₁':'₂'));
