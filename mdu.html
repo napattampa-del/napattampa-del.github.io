@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>ไฟล์ตั้งค่า MDU ของโมเดล v7.2</title>
+<title>ไฟล์ตั้งค่า MDU ของโมเดล v7.3</title>
 <link rel="icon" href="icon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="icon.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /* Colours follow the navy charts used for the model depths: white deep water, blue shallows, buff land, magenta overprint, black-and-white border scale. */
@@ -32,12 +32,12 @@ p{max-width:44em}
 .key{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 0;padding:0;list-style:none}.key i{display:inline-block;width:18px;height:12px;margin-right:8px;border:1px solid var(--ink);background:var(--water)}.key .l{background:var(--land)}.key .m{width:3px;height:16px;border:0;background:var(--mark);vertical-align:-3px}
 
 figure{margin:24px 0 0}figure img,figure video{width:100%;height:auto;display:block;background:#fff}figcaption{margin-top:8px;max-width:52em}
-.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 36px}.pair figure{min-width:0}.plot{height:290px}.plot svg,#amp svg{display:block;width:100%;height:100%;overflow:visible;font:.8125rem var(--font)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 36px}.pair figure{min-width:0}.plot{height:290px}.plot svg,#amp svg,#sald svg{display:block;width:100%;height:100%;overflow:visible;font:.8125rem var(--font)}
 .scroll{overflow-x:auto;margin:24px 0 0}table{border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeric:tabular-nums}
 th,td{padding:9px 0 9px 22px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}
 thead th{font-weight:400;color:var(--mut);vertical-align:bottom;border-color:var(--ink);white-space:normal;line-height:1.45;text-wrap:balance}tbody th{font-weight:400;white-space:normal;line-height:1.45}.sum th,.sum td{font-weight:600}td small{display:block;color:var(--mark);font-size:.8125rem;font-weight:600}
 
-.key .ob{border-radius:50%;width:11px;height:11px;border:0;background:var(--ink)}.key .mo{width:11px;height:11px;border:0;background:var(--mark)}#tide details{margin-top:20px}
+.key .ob{border-radius:50%;width:11px;height:11px;border:0;background:var(--ink)}.key .mo{width:11px;height:11px;border:0;background:var(--mark)}#tide details,#sal details{margin-top:20px}.key .lo{background:none;border:2px solid var(--mark)}.key .old{background:var(--mut)}
 .log{margin:24px 0 0}.log h3{margin:0;font-size:1.0625rem}.log ul{margin:6px 0 0;padding-left:1.2em;max-width:46em}.log li{margin:5px 0}.log li b{font-weight:600}
 h2 .v,summary .v{display:inline-block;margin-right:.45em;padding:0 .4em;border:1px solid currentColor;color:var(--mark);font-weight:700;font-variant-numeric:tabular-nums}
 #vers td:nth-child(2),#vers th:nth-child(2){text-align:left;white-space:normal;min-width:17em}#vers tbody th{min-width:8.5em}#vers tbody b{display:block;font-size:1.0625rem}#vers td,#vers tbody th{vertical-align:top}#vers .now{background:color-mix(in srgb,var(--water) 32%,transparent)}#vers .now th{padding-left:8px}
@@ -62,8 +62,8 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 @media(max-width:560px){.mdu,.mdu table,.mdu tbody,.mdu tr,.mdu td,.mdu th{display:block;width:auto!important;min-width:0!important}.mdu thead{display:none}.mdu table{font-size:.9375rem}.mdu tr{padding:12px 0;border-bottom:1px solid var(--rule)}.mdu th,.mdu td,.mdu th:first-child{padding:1px 0;border:0}.mdu .g{padding:30px 0 6px;border-color:var(--ink)}.mdu .g th{padding:0}.mdu td:empty{display:none}.mdu td:nth-child(3)::before{content:"ค่าที่ใช้: ";color:var(--mut)}}
 </style></head><body><div class="wrap">
 <header><p><a href="index.html">กลับไปหน้าสถานะโมเดล</a></p></header>
-<main><h1>ไฟล์ตั้งค่า (MDU) ของโมเดล v7.2</h1>
-<p>MDU คือไฟล์ข้อความที่บอก D-Flow FM ว่าใช้กริดไหน รันช่วงไหน คำนวณอย่างไร และบันทึกอะไร ตารางนี้มีครบทั้ง 83 ตัวแปรในไฟล์</p>
+<main><h1>ไฟล์ตั้งค่า (MDU) ของโมเดล v7.3</h1>
+<p>MDU คือไฟล์ข้อความที่บอก D-Flow FM ว่าใช้กริดไหน รันช่วงไหน คำนวณอย่างไร และบันทึกอะไร ตารางนี้มีครบทั้ง 84 ตัวแปรในไฟล์</p>
 <p>โมเดลมี 2 แบบ คือรันตรวจ 30 วันกับรันทั้งปี ช่องที่มีค่าเดียวใช้เหมือนกันทั้งสองแบบ ข้อมูลอย่างลม น้ำท่า และน้ำขึ้นน้ำลงไม่ได้อยู่ในไฟล์นี้ แต่อยู่ในไฟล์ที่หัวข้อแรงขับจากภายนอกชี้ไป</p>
 <div class="scroll mdu" tabindex="0" role="region" aria-label="ตารางตัวแปรในไฟล์ MDU"><table><thead><tr><th scope="col">ตัวแปร</th><th scope="col">คืออะไร</th><th scope="col">ค่าที่ใช้</th><th scope="col">ความหมายของค่านี้</th></tr></thead><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>ทั่วไป</b> <code>[General]</code></th></tr>
 <tr><th scope="row"><code>Program</code></th><td>ชื่อโปรแกรมที่ใช้ไฟล์นี้</td><td class="v">D-Flow FM</td><td>โปรแกรมคำนวณการไหลแบบกริดยืดหยุ่นของ Deltares</td></tr>
@@ -91,7 +91,7 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <tr><th scope="row"><code>DtInit</code></th><td>ก้าวเวลาแรก (วินาที)</td><td class="v">1.0</td><td></td></tr>
 <tr><th scope="row"><code>AutoTimestep</code></th><td>ให้โปรแกรมปรับก้าวเวลาเองหรือไม่</td><td class="v">1</td><td>ปรับเองตามความเร็วน้ำและขนาดช่องกริด</td></tr>
 <tr><th scope="row"><code>TStart</code></th><td>เวลาเริ่มรัน นับจากวันอ้างอิง</td><td class="v"><span class="w">30 วัน</span>16070400<br><span class="w">ทั้งปี</span>1296000</td><td><span class="w">30 วัน</span>30 พ.ย. 2024<br><span class="w">ทั้งปี</span>16 พ.ค. 2024</td></tr>
-<tr><th scope="row"><code>TStop</code></th><td>เวลาจบรัน นับจากวันอ้างอิง</td><td class="v"><span class="w">30 วัน</span>19958400<br><span class="w">ทั้งปี</span>1987200</td><td><span class="w">30 วัน</span>14 ม.ค. 2025<br><span class="w">ทั้งปี</span>1 มิ.ย. 2025</td></tr>
+<tr><th scope="row"><code>TStop</code></th><td>เวลาจบรัน นับจากวันอ้างอิง</td><td class="v"><span class="w">30 วัน</span>19958400<br><span class="w">ทั้งปี</span>34214400</td><td><span class="w">30 วัน</span>14 ม.ค. 2025<br><span class="w">ทั้งปี</span>1 มิ.ย. 2025</td></tr>
 </tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>กระบวนการทางกายภาพ</b> <code>[physics]</code></th></tr>
 <tr><th scope="row"><code>InitialSalinity</code></th><td>ความเค็มตอนเริ่มรัน แบบค่าเดียว (psu)</td><td class="v"><span class="w">30 วัน</span>32.04383403<br><span class="w">ทั้งปี</span>32.043834</td><td><span class="w">30 วัน</span>ใช้เฉพาะจุดที่ไฟล์ความเค็มเริ่มต้นไม่ครอบคลุม<br><span class="w">ทั้งปี</span>ค่าของกรณี ค.ศ. 2100 ใช้เฉพาะจุดที่ไฟล์ความเค็มเริ่มต้นไม่ครอบคลุม</td></tr>
 <tr><th scope="row"><code>Idensform</code></th><td>สูตรคำนวณความหนาแน่นของน้ำ</td><td class="v">0</td><td>ความหนาแน่นคงที่ ความเค็มจึงไม่มีผลต่อกระแสน้ำ</td></tr>
@@ -101,6 +101,7 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <tr><th scope="row"><code>UnifFrictCoef</code></th><td>ค่าความฝืดสำรอง</td><td class="v">0.023</td><td>ใช้เฉพาะจุดที่ไม่มีค่าในไฟล์ความฝืด</td></tr>
 <tr><th scope="row"><code>Heat_<wbr>eachstep</code></th><td>ความถี่ของการคำนวณความร้อน</td><td class="v">0</td><td>ไม่มีผล เพราะไม่ได้คำนวณอุณหภูมิ</td></tr>
 </tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>วิธีคำนวณ</b> <code>[numerics]</code></th></tr>
+<tr><th scope="row"><code>TransportAutoTimestepdiff</code></th><td>วิธีคำนวณการแพร่แนวราบของความเค็ม</td><td class="v">3</td><td>3 = คำนวณแบบ implicit (ใช้ค่าของก้าวเวลาใหม่) ใช้ได้กับโมเดล 2 มิติเท่านั้น เลือกเพราะค่าการแพร่ในแม่น้ำสูง ถ้าใช้แบบเดิมก้าวเวลาจะต้องเล็กมาก</td></tr>
 <tr><th scope="row"><code>FixedWeirScheme</code></th><td>วิธีคำนวณน้ำไหลข้ามสัน</td><td class="v">6</td><td>น้ำข้ามได้เมื่อสูงกว่าสัน โดยสันแคบกว่าช่องกริดได้</td></tr>
 <tr><th scope="row"><code>CFLMax</code></th><td>เลขคูแรนท์สูงสุด ใช้จำกัดก้าวเวลา</td><td class="v">0.7</td><td>ในหนึ่งก้าวเวลา น้ำเดินทางได้ไม่เกิน 0.7 ของช่อง</td></tr>
 <tr><th scope="row"><code>Cstbnd</code></th><td>วิธีคิดความเร็วน้ำใกล้ขอบเปิด</td><td class="v">1</td><td>ใช้วิธีของ Delft3D</td></tr>
@@ -129,7 +130,7 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <tr><th scope="row"><code>OutputDir</code></th><td>โฟลเดอร์เก็บผลลัพธ์</td><td class="v">DFM_<wbr>OUTPUT</td><td></td></tr>
 <tr><th scope="row"><code>MapInterval</code></th><td>ช่วงเวลาบันทึกแผนที่: ทุกกี่วินาที เวลาเริ่ม เวลาจบ</td><td class="v"><span class="w">30 วัน</span>3600 17366400 19958400<br><span class="w">ทั้งปี</span>3600 2678400 34214400</td><td><span class="w">30 วัน</span>ทุก 1 ชั่วโมง ตั้งแต่ 15 ธ.ค. 2024 ถึง 14 ม.ค. 2025<br><span class="w">ทั้งปี</span>ทุก 1 ชั่วโมง ตั้งแต่ 1 มิ.ย. 2024 ถึง 1 มิ.ย. 2025</td></tr>
 <tr><th scope="row"><code>HisInterval</code></th><td>ช่วงเวลาบันทึกค่าที่สถานี (วินาที)</td><td class="v">600</td><td>ทุก 10 นาที</td></tr>
-<tr><th scope="row"><code>RstInterval</code></th><td>ช่วงเวลาบันทึกไฟล์สำหรับรันต่อ (วินาที)</td><td class="v"><span class="w">30 วัน</span>432000<br><span class="w">ทั้งปี</span>691200</td><td><span class="w">30 วัน</span>ทุก 5 วันของเวลาในโมเดล<br><span class="w">ทั้งปี</span>ทุกประมาณ 10 วัน รันทั้งปีแบ่งเป็นช่วง ถ้าไฟดับจะรันต่อจากช่วงล่าสุดที่เสร็จ</td></tr>
+<tr><th scope="row"><code>RstInterval</code></th><td>ช่วงเวลาบันทึกไฟล์สำหรับรันต่อ (วินาที)</td><td class="v"><span class="w">30 วัน</span>432000<br><span class="w">ทั้งปี</span>864000</td><td><span class="w">30 วัน</span>ทุก 5 วันของเวลาในโมเดล<br><span class="w">ทั้งปี</span>ทุกประมาณ 10 วัน รันทั้งปีแบ่งเป็นช่วง ถ้าไฟดับจะรันต่อจากช่วงล่าสุดที่เสร็จ</td></tr>
 <tr><th scope="row"><code>MapFormat</code></th><td>รูปแบบไฟล์แผนที่</td><td class="v">4</td><td>NetCDF แบบ UGRID สำหรับกริดไม่เป็นระเบียบ</td></tr>
 <tr><th scope="row"><code>NcFormat</code></th><td>รูปแบบไฟล์ NetCDF</td><td class="v">4</td><td>NetCDF-4</td></tr>
 <tr><th scope="row"><code>StatsInterval</code></th><td>ความถี่ของการรายงานความคืบหน้าบนจอ (วินาที)</td><td class="v">3600</td><td>ทุก 1 ชั่วโมงของเวลาในโมเดล</td></tr>
@@ -159,7 +160,7 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <tr><th scope="row"><code>Windpartialdry</code></th><td>ลดแรงลมในช่องที่น้ำท่วมไม่เต็มหรือไม่</td><td class="v">1</td><td>ลด</td></tr>
 </tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>ค่าที่ไม่ได้เขียนไว้ใน MDU</b> โปรแกรมใช้ค่าเริ่มต้นเอง</th></tr>
 <tr><th scope="row"><code>Vicouv</code></th><td>ความหนืดปั่นป่วนแนวราบพื้นฐาน (ตร.ม./วินาที)</td><td class="v">0.1</td><td></td></tr>
-<tr><th scope="row"><code>Dicouv</code></th><td>สัมประสิทธิ์การแพร่แนวราบพื้นฐาน (ตร.ม./วินาที)</td><td class="v">0.1</td><td>ใช้กับความเค็ม</td></tr>
+<tr><th scope="row"><code>Dicouv</code></th><td>สัมประสิทธิ์การแพร่แนวราบพื้นฐาน (ตร.ม./วินาที)</td><td class="v">0.1</td><td>ใช้กับความเค็มในทะเล ส่วนในแม่น้ำ 4 สายใช้ค่าจากไฟล์แยก สูงสุดที่ปากแม่น้ำ 400–1,500 และลดลงตามระยะขึ้นไปต้นน้ำ</td></tr>
 <tr><th scope="row"><code>Smagorinsky</code></th><td>ค่าคงที่ของสูตรความหนืดปั่นป่วน Smagorinsky</td><td class="v">0.2</td><td>เพิ่มความหนืดในที่ที่กระแสน้ำเปลี่ยนเร็ว</td></tr>
 <tr><th scope="row"><code>TidalForcing</code></th><td>แรงดึงดูดของดวงจันทร์และดวงอาทิตย์ต่อน้ำในพื้นที่โมเดล</td><td class="v">1</td><td>ใช้</td></tr>
 <tr><th scope="row"><code>Rhomean</code></th><td>ความหนาแน่นของน้ำ (กก./ลบ.ม.)</td><td class="v">1000</td><td></td></tr>
