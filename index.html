@@ -32,12 +32,12 @@ p{max-width:44em}
 .key{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 0;padding:0;list-style:none}.key i{display:inline-block;width:18px;height:12px;margin-right:8px;border:1px solid var(--ink);background:var(--water)}.key .l{background:var(--land)}.key .m{width:3px;height:16px;border:0;background:var(--mark);vertical-align:-3px}
 
 figure{margin:24px 0 0}figure img,figure video{width:100%;height:auto;display:block;background:#fff}figcaption{margin-top:8px;max-width:52em}
-.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 36px}.pair figure{min-width:0}.plot{height:290px}.plot svg,#amp svg{display:block;width:100%;height:100%;overflow:visible;font:.8125rem var(--font)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 36px}.pair figure{min-width:0}.plot{height:290px}.plot svg,#amp svg,#sald svg{display:block;width:100%;height:100%;overflow:visible;font:.8125rem var(--font)}
 .scroll{overflow-x:auto;margin:24px 0 0}table{border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeric:tabular-nums}
 th,td{padding:9px 0 9px 22px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}
 thead th{font-weight:400;color:var(--mut);vertical-align:bottom;border-color:var(--ink);white-space:normal;line-height:1.45;text-wrap:balance}tbody th{font-weight:400;white-space:normal;line-height:1.45}.sum th,.sum td{font-weight:600}td small{display:block;color:var(--mark);font-size:.8125rem;font-weight:600}
 
-.key .ob{border-radius:50%;width:11px;height:11px;border:0;background:var(--ink)}.key .mo{width:11px;height:11px;border:0;background:var(--mark)}#tide details{margin-top:20px}
+.key .ob{border-radius:50%;width:11px;height:11px;border:0;background:var(--ink)}.key .mo{width:11px;height:11px;border:0;background:var(--mark)}#tide details,#sal details{margin-top:20px}.key .lo{background:none;border:2px solid var(--mark)}.key .old{background:var(--mut)}
 .log{margin:24px 0 0}.log h3{margin:0;font-size:1.0625rem}.log ul{margin:6px 0 0;padding-left:1.2em;max-width:46em}.log li{margin:5px 0}.log li b{font-weight:600}
 h2 .v,summary .v{display:inline-block;margin-right:.45em;padding:0 .4em;border:1px solid currentColor;color:var(--mark);font-weight:700;font-variant-numeric:tabular-nums}
 #vers td:nth-child(2),#vers th:nth-child(2){text-align:left;white-space:normal;min-width:17em}#vers tbody th{min-width:8.5em}#vers tbody b{display:block;font-size:1.0625rem}#vers td,#vers tbody th{vertical-align:top}#vers .now{background:color-mix(in srgb,var(--water) 32%,transparent)}#vers .now th{padding-left:8px}
@@ -108,6 +108,24 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <tr><th scope="row">บางตะบูน</th><td>0.52 / 0.47</td><td>0.85 / 0.91</td><td>0.44 / 0.61</td><td>0.21 / 0.17</td></tr>
 <tr><th scope="row">บางปะกง</th><td>0.48 / 0.41</td><td>0.82 / 0.78</td><td>0.41 / 0.55</td><td>0.19 / 0.17</td></tr></tbody></table></div></div></details></section>
 
+<section id="sal"><h2><span class="v">ทดสอบ</span>ความเค็มในเจ้าพระยาใกล้ค่าวัดขึ้นมาก เมื่อปรับการแพร่ของเกลือตามแนวแม่น้ำ</h2>
+<p>v7.2 เสียความเค็มออกจากแม่น้ำเร็วเกินไป จึงทดสอบ 12 วันโดยเปลี่ยนค่าการแพร่ที่ปากเจ้าพระยาจาก 0.1 ตร.ม./วินาที (ค่าเริ่มต้นของโปรแกรม) เป็น 770 และ 1,540 ค่าสูงให้ผลใกล้ค่าวัดที่สุด RMSE รวม 6 สถานีลดจาก 5.96 เหลือ 1.22 psu ส่วนระดับน้ำไม่เปลี่ยน</p>
+<figure><div id="salp" class="plot" role="img" aria-label="กราฟความเค็มเฉลี่ยตามระยะจากปากแม่น้ำเจ้าพระยา 6 สถานี ของค่าวัดจริง v7.2 และชุดทดสอบสองชุด ชุดทดสอบ 1,540 ใกล้ค่าวัดที่สุดในสามสถานีใกล้ปากแม่น้ำ ส่วน v7.2 เกือบเป็นน้ำจืดทุกสถานี"></div>
+<ul class="key"><li><i class="ob"></i>ค่าวัดจริง</li><li><i class="mo"></i>ทดสอบ 1,540</li><li><i class="mo lo"></i>ทดสอบ 770</li><li><i class="mo old"></i>v7.2</li></ul>
+<figcaption>ความเค็มเฉลี่ย 15–26 ธ.ค. 2024 (psu) แกนนอนคือระยะจากปากแม่น้ำ (กม.)</figcaption></figure>
+<figure><div id="sald" role="img" aria-label="กราฟความเค็มเฉลี่ยรายวันของ 6 สถานีในแม่น้ำเจ้าพระยา ค่าวัดจริงเทียบกับ v7.2 และชุดทดสอบ 1,540"></div>
+<figcaption>ความเค็มเฉลี่ยรายวัน (psu) จุดดำคือค่าวัดจริง เส้นสีม่วงแดงคือชุดทดสอบ 1,540 เส้นเทาคือ v7.2 สามสถานีใกล้ปากแม่น้ำใช้แกนตั้ง 0–18 อีกสามสถานีใช้ 0–6</figcaption></figure>
+<details><summary><b>ดูเป็นตัวเลข</b><span>RMSE และ R² แยกรายสถานี</span></summary><div class="body"><div class="scroll" tabindex="0" role="region" aria-label="ตาราง RMSE และ R² ของความเค็ม"><table><thead><tr><th scope="col">สถานี</th><th scope="col">RMSE v7.2</th><th scope="col">RMSE 770</th><th scope="col">RMSE 1,540</th><th scope="col">R² v7.2</th><th scope="col">R² 770</th><th scope="col">R² 1,540</th></tr></thead><tbody>
+<tr><th scope="row">โรงไฟฟ้าพระนครใต้</th><td>12.18</td><td>2.82</td><td>0.92</td><td>0.65</td><td>0.68</td><td>0.72</td></tr>
+<tr><th scope="row">ท่าเรือกรุงเทพ</th><td>7.03</td><td>2.99</td><td>1.33</td><td>0.70</td><td>0.64</td><td>0.65</td></tr>
+<tr><th scope="row">คลองลัดโพธิ์</th><td>3.87</td><td>1.64</td><td>1.13</td><td>0.85</td><td>0.75</td><td>0.85</td></tr>
+<tr><th scope="row">สะพานกรุงเทพ</th><td>0.50</td><td>1.08</td><td>2.25</td><td>0.63</td><td>0.80</td><td>0.74</td></tr>
+<tr><th scope="row">ศิริราช</th><td>0.65</td><td>0.29</td><td>0.14</td><td>0.83</td><td>0.82</td><td>0.91</td></tr>
+<tr><th scope="row">สะพานพระนั่งเกล้า</th><td>0.18</td><td>0.07</td><td>0.07</td><td>0.02</td><td>0.04</td><td>0.04</td></tr>
+<tr class=sum><th scope="row">รวมทุกสถานี</th><td>5.96</td><td>1.86</td><td>1.22</td><td>0.67</td><td>0.88</td><td>0.95</td></tr>
+</tbody></table></div><p class="note">RMSE หน่วย psu คิดจากค่าเฉลี่ยรายวัน R² รวมสูงกว่ารายสถานีเพราะรวมความต่างระหว่างปากแม่น้ำที่เค็มกับต้นน้ำที่จืดไว้ด้วย ที่สะพานพระนั่งเกล้าน้ำเกือบจืดตลอด R² จึงบอกอะไรไม่ได้</p></div></details>
+<p class="note"><b>ผลนี้ใช้เลือกค่าการแพร่ ยังไม่ใช่การตรวจอิสระ</b> ชุดทดสอบเริ่มจากความเค็มที่วัดจริงวันที่ 15 ธ.ค. จึงได้เปรียบ v7.2 ในวันแรก ๆ และชุด 1,540 เค็มเกินจริงที่สะพานกรุงเทพ v7.3 ใช้ 1,500 ที่เจ้าพระยา 400 ที่ท่าจีน 850 ที่แม่กลอง และ 700 ที่บางปะกง งานวิจัยที่ใช้แบบจำลอง 1 มิติกับแม่น้ำกลุ่มนี้ใช้ 100–2,000 ค่าวัดมาจากการประปานครหลวงและกรมควบคุมมลพิษ ผ่าน ThaiWater</p></section>
+
 <section id="anim30"><h2><span class="v">v7.2</span>อนิเมชัน 30 วัน: ระดับน้ำ กระแสน้ำ และความเค็ม</h2>
 <figure><video controls playsinline preload="none" poster="ml/water_level_30d_v7.2.jpg" width="1280" height="720" aria-label="อนิเมชันระดับน้ำรายชั่วโมงของโมเดล v7.2 ในอ่าวไทยและแม่น้ำ 4 สาย"><source src="ml/water_level_30d_v7.2.mp4" type="video/mp4"></video><figcaption>1 วินาทีเท่ากับ 12 ชั่วโมง ไฟล์ขนาด 20 MB (a) อ่าวไทย (b) อ่าวไทยตอนบน (c) เจ้าพระยา (d) ท่าจีน (e) แม่กลอง (f) บางปะกง (g, h) โมเดล (เส้นสีน้ำเงิน) เทียบค่าวัดจริง (จุดดำ) ที่ป้อมพระจุลจอมเกล้าและสะพานกรุงเทพ</figcaption></figure>
 <p class="note">น้ำบนแผ่นดินเป็นผลจากโมเดลที่ยังอยู่ระหว่างตรวจ ไม่ใช่บันทึกน้ำท่วมจริงหรือการคาดการณ์ และรวมบ่อเลี้ยงสัตว์น้ำกับนาเกลือซึ่งมีน้ำอยู่แล้ว ร่องแม่กลองเหนือ 13.80° น. ในกริดกว้างกว่าแม่น้ำจริง น้ำตรงนั้นคือตัวแม่น้ำ</p>
@@ -120,8 +138,11 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 
 <section id="log"><h2>บันทึกการเปลี่ยนแปลง</h2>
 <article class="log"><h3>31 ธันวาคม 2026</h3><ul>
+<li><b>เริ่มตรวจ v7.3 เวลา 16:01 น.</b> ต่างจาก v7.2 เฉพาะการแพร่ของความเค็มในแม่น้ำ 4 สาย ตรวจ 30 วันทั้งระดับน้ำและความเค็ม ถ้าผ่านจะรันทั้งปี 4 ชุดใหม่ด้วยเวอร์ชันนี้</li>
+<li><b>ทดสอบการแพร่ของความเค็ม 12 วัน 2 ชุด</b> เสร็จ 15:57 น. ความเค็มในเจ้าพระยาใกล้ค่าวัดขึ้นมาก <a href="#sal">ดูกราฟ</a></li>
+<li><b>พักปี ค.ศ. 2025 และ 2100 ของ v7.2 ตั้งแต่ 13:42 น.</b> เพื่อปรับความเค็มก่อน ปี 2025 เสร็จไป 3 จาก 38 ช่วง</li>
 <li><b>v7.2 ตรวจ 30 วันเสร็จ 13:14 น.</b> ระดับน้ำที่ 6 สถานีเท่ากับ v7.1 แผ่นดินที่ท่วมในโมเดล (ไม่นับบ่อ นาเกลือ แม่น้ำ และป่าชายเลน) ลดจาก 68 เหลือ 54 ตร.กม. ส่วนใหญ่ลดที่พื้นที่เกษตรฝั่งตะวันตก เพราะ FABDEM สูงกว่าพื้นดินชุดเดิม จึงไม่ได้แปลว่าใกล้ความจริงขึ้น กราฟ ตาราง และอนิเมชันในหน้านี้เปลี่ยนเป็นของ v7.2 แล้ว</li>
-<li><b>ปี ค.ศ. 2025 รันต่อ และปี ค.ศ. 2100 เริ่มรันพร้อมกันตั้งแต่ 13:15 น.</b> ปี 2050 และ 2075 ต่อคิวถัดไป</li>
+<li><b>ปี ค.ศ. 2025 รันต่อ และปี ค.ศ. 2100 เริ่มรันพร้อมกันตั้งแต่ 13:15 น.</b></li>
 <li><b>ให้การตรวจ v7.2 รันเดี่ยวตั้งแต่ 11:58 น.</b> เพื่อให้เสร็จเร็วขึ้น พักปี ค.ศ. 2025 ไว้ที่ 8% ระหว่างนั้น</li>
 <li><b>เริ่ม v7.2 เวลา 07:42 น.</b> พื้นดินทั้งแมพใช้ FABDEM แหล่งเดียว ส่วนที่เปลี่ยนคือกรุงเทพฯ ชั้นใน ริมแม่กลองตอนล่าง และพื้นดินใต้ 13.25° น. ท้องแม่น้ำและทะเลคงเดิม</li>
 <li><b>v7.1 ตรวจ 30 วันเสร็จ</b> ระดับน้ำที่ 6 สถานีเท่ากับ v7.0 พื้นที่ชุมชนที่ท่วมในโมเดลฝั่งตะวันออกของท่าจีนลดจาก 36 เหลือ 13 ตร.กม. สวนสัตว์สมุทรปราการไม่ท่วมแล้ว ส่วนความเค็มยังต่ำกว่าค่าวัดมาก</li>
@@ -161,7 +182,7 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <li>พื้นที่ฝั่งตะวันตกของท่าจีนยังใช้เป็นแผนที่น้ำท่วมไม่ได้ FABDEM สูงกว่าดาวเทียม ICESat-2 ราว 0.5 ม. น้ำท่วมในโมเดลจึงอาจน้อยกว่าจริง</li>
 <li>ค่าความฝืดของแม่น้ำยังเป็นชุดที่ปรับกับท้องน้ำเดิมใน v4.0</li>
 <li>FABDEM สูงกว่าผลสำรวจบางแห่ง น้ำท่วมใน v7.2 จึงอาจน้อยกว่าจริง ในกรุงเทพฯ ชั้นในสูงกว่าราว 1 ม. (มัธยฐาน 15 จุดริมแม่น้ำ) และริมแม่กลองช่วง 13.42–13.53° น. สูงกว่าราว 1.5 ม.</li>
-<li>ความเค็มในเจ้าพระยายังไม่ผ่านการเทียบกับค่าวัดทั้ง v7.1 และ v7.2 โมเดลต่ำกว่าค่าวัดมาก สาเหตุที่เป็นไปได้คือ โมเดล 2 มิตินี้ใช้ความหนาแน่นน้ำคงที่ จึงไม่มีน้ำเค็มไหลเข้าตามท้องน้ำ</li>
+<li>ความเค็มในเจ้าพระยายังไม่ผ่านการเทียบกับค่าวัดทั้ง v7.1 และ v7.2 โมเดลต่ำกว่าค่าวัดมาก เมื่อเพิ่มการแพร่ตามแนวแม่น้ำในชุดทดสอบ 12 วันแล้วใกล้ค่าวัดขึ้นมาก รอผลตรวจ 30 วันของ v7.3 ท่าจีน แม่กลอง และบางปะกงมีเพียงค่าวัดเฉลี่ยรายเดือนให้เทียบ</li>
 <li>บางตะบูนมีน้ำ 45 จาก 223 ตร.กม. ใน v7.2 (v7.1 มี 83) ซึ่งน่าจะน้อยเกินไป เพราะ FABDEM ในป่าชายเลนสูงใกล้ระดับน้ำขึ้นสูงสุด</li>
 <li>ยังไม่มีแม่น้ำบางตะบูนในกริด ค้นข้อมูลของกรมเจ้าท่าและ สทนช. แล้วไม่พบผลสำรวจท้องน้ำของแม่น้ำสายนี้</li></ul></article></section>
 
@@ -274,7 +295,21 @@ function amp(){const c=$('amp'),W=c.clientWidth;if(!W)return;const two=W<600,nc=
   for(const q of[0,.5,1]){add('line',{x1:X(q),x2:X(q),y1:y0,y2:y0+ph,stroke:q?'var(--rule)':'var(--ink)'});add('text',{x:X(q),y:y0+ph+17,'text-anchor':'middle',fill:'var(--mut)'},q)}
   v.forEach(([o,m],j)=>{const y=y0+18+j*24;if(i%nc==0)add('text',{x:l-10,y:y+4,'text-anchor':'end',fill:'var(--ink)'},ST[j]);add('line',{x1:X(o),x2:X(m),y1:y,y2:y,stroke:'var(--mut)','stroke-width':1.5});
    const a=add('circle',{cx:X(o),cy:y,r:5,fill:'var(--ink)'}),b=add('rect',{x:X(m)-4.5,y:y-4.5,width:9,height:9,fill:'var(--mark)',stroke:'var(--paper)','stroke-width':1});for(const z of[a,b]){const q=document.createElementNS(NS,'title');q.textContent=`${ST[j]} ${k}: วัดจริง ${o.toFixed(2)} ม. โมเดล ${m.toFixed(2)} ม.`;z.append(q)}})})}
-const plots=()=>{CH.forEach(chart);amp()};
+// Salinity: daily means at six Chao Phraya stations (build_salinity.py). Measured = ink circles, newest run = solid magenta, the one between = dashed, old run = grey
+const SAL={"st":[["โรงไฟฟ้าพระนครใต้",13.1],["ท่าเรือกรุงเทพ",29.6],["คลองลัดโพธิ์",37.4],["สะพานกรุงเทพ",43.9],["ศิริราช",53.6],["สะพานพระนั่งเกล้า",68.9]],"days":["2024-12-15","2024-12-16","2024-12-17","2024-12-18","2024-12-19","2024-12-20","2024-12-21","2024-12-22","2024-12-23","2024-12-24","2024-12-25","2024-12-26"],"obs":[[15.57,14.57,14.93,13.98,13.43,13.61,14.72,12.69,11.12,10.36,10.73,13.51],[9.21,8.46,9.1,8.65,8.39,7.96,6.85,4.92,4.2,3.5,4.35,7.47],[5.75,5.16,5.57,4.97,4.38,4.27,3.48,2.15,1.56,1.51,1.65,3.24],[1.0,0.84,0.82,0.71,0.56,0.1,0.29,0.13,0.15,0.22,0.3,0.43],[1.17,0.9,1.1,0.83,0.68,0.65,0.47,0.3,0.26,0.24,0.23,0.48],[0.2,0.2,0.2,0.2,0.2,0.21,0.2,0.2,0.2,0.2,0.19,0.2]],"run":[["v7.2",[[2.22,1.89,1.89,1.67,1.38,1.19,0.96,0.74,0.56,0.46,0.41,0.39],[0.28,0.26,0.25,0.23,0.2,0.18,0.15,0.13,0.11,0.09,0.09,0.08],[0.12,0.11,0.11,0.11,0.09,0.08,0.07,0.06,0.05,0.05,0.04,0.04],[0.09,0.08,0.08,0.07,0.06,0.06,0.05,0.05,0.04,0.04,0.03,0.03],[0.07,0.06,0.06,0.05,0.05,0.04,0.04,0.03,0.02,0.02,0.01,0.01],[0.05,0.04,0.04,0.03,0.03,0.02,0.01,0.01,0.01,0.01,0.01,0.01]]],["ทดสอบ 770",[[15.25,15.05,14.77,14.06,12.92,11.93,10.87,9.45,8.28,7.42,7.27,7.36],[12.01,10.21,8.61,7.06,5.53,4.46,3.54,2.59,1.92,1.48,1.31,1.26],[7.78,5.75,4.62,3.65,2.69,2.06,1.5,1.0,0.68,0.49,0.38,0.31],[3.73,2.51,2.1,1.61,1.17,0.85,0.59,0.39,0.28,0.22,0.18,0.16],[0.96,0.82,0.64,0.46,0.3,0.23,0.19,0.16,0.15,0.13,0.12,0.12],[0.27,0.2,0.18,0.17,0.16,0.14,0.13,0.12,0.11,0.1,0.09,0.08]]],["ทดสอบ 1,540",[[15.09,14.9,14.87,14.42,13.73,13.32,12.85,12.01,11.38,10.98,11.09,11.31],[11.86,10.01,9.12,8.41,7.65,7.12,6.6,5.91,5.34,4.94,4.93,5.06],[7.66,6.69,6.17,5.62,4.99,4.54,4.11,3.57,3.13,2.83,2.78,2.85],[4.04,3.89,3.75,3.42,2.96,2.63,2.33,1.94,1.66,1.48,1.49,1.55],[1.02,0.98,0.91,0.73,0.54,0.44,0.35,0.27,0.23,0.2,0.19,0.19],[0.27,0.2,0.18,0.17,0.16,0.14,0.13,0.12,0.11,0.1,0.09,0.08]]]]};
+function sal(){if(!SAL)return;const R=SAL.run,n=R.length,mean=v=>{const w=v.filter(x=>x!=null);return w.reduce((a,b)=>a+b,0)/w.length},css=i=>i==n-1?{stroke:'var(--mark)','stroke-width':2.5}:i?{stroke:'var(--mark)','stroke-width':1.5,'stroke-dasharray':'5 4'}:{stroke:'var(--mut)','stroke-width':1.5},tip=(e,s)=>{const q=document.createElementNS(NS,'title');q.textContent=s;e.append(q)};
+ const c=$('salp'),W=c.clientWidth,H=c.clientHeight;if(!W)return;{const add=pen(c,W,H),l=34,r=22,t=14,b=46,X=k=>l+k/70*(W-l-r),Y=v=>t+(H-t-b)*(1-v/15),line=v=>v.map((y,i)=>(i?'L':'M')+X(SAL.st[i][1]).toFixed(1)+' '+Y(y).toFixed(1)).join('');
+  for(const v of[0,5,10,15]){add('line',{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:v?'var(--rule)':'var(--ink)'});add('text',{x:l-8,y:Y(v)+4,'text-anchor':'end',fill:'var(--mut)'},v)}
+  R.forEach(([k,v],i)=>{const m=v.map(mean);add('path',{d:line(m),fill:'none',...css(i)});m.forEach((y,j)=>tip(add('rect',{x:X(SAL.st[j][1])-4,y:Y(y)-4,width:8,height:8,fill:i==n-1?'var(--mark)':i?'var(--paper)':'var(--mut)',stroke:i==n-1?'var(--paper)':i?'var(--mark)':'var(--paper)','stroke-width':i&&i<n-1?2:1}),`${SAL.st[j][0]} ${k}: ${y.toFixed(2)} psu`))});
+  const o=SAL.obs.map(mean);add('path',{d:line(o),fill:'none',stroke:'var(--ink)','stroke-width':2.5});o.forEach((y,j)=>tip(add('circle',{cx:X(SAL.st[j][1]),cy:Y(y),r:5,fill:'var(--ink)',stroke:'var(--paper)','stroke-width':1.5}),`${SAL.st[j][0]} วัดจริง: ${y.toFixed(2)} psu`));
+  SAL.st.forEach(([s,k],j)=>{add('text',{x:X(k),y:H-26,'text-anchor':'middle',fill:'var(--mut)'},Math.round(k));if(W>700)add('text',{x:X(k),y:H-9,'text-anchor':'middle',fill:'var(--ink)'},s.replace('โรงไฟฟ้า','').replace('กรุงเทพ',s.startsWith('ท่าเรือ')?'':'กรุงเทพ').replace('สะพานพระ','พระ'))})}
+ {const c=$('sald'),W=c.clientWidth,nc=W<600?2:3,g=26,l=24,ph=118,rh=ph+66,w=(W-g*(nc-1))/nc,H=rh*Math.ceil(SAL.st.length/nc),add=pen(c,W,H),nd=SAL.days.length;
+  SAL.st.forEach(([s,k],j)=>{const x0=(j%nc)*(w+g)+l,y0=34+Math.floor(j/nc)*rh,top=j<3?18:6,X=i=>x0+6+i*(w-l-12)/(nd-1),Y=v=>y0+ph*(1-v/top);add('text',{x:x0-l,y:y0-17,'font-weight':700,fill:'var(--ink)'},s).append(Object.assign(document.createElementNS(NS,'tspan'),{textContent:`  ${Math.round(k)} กม.`}));
+   for(const v of[0,top/3,2*top/3,top]){add('line',{x1:x0,x2:x0+w-l,y1:Y(v),y2:Y(v),stroke:v?'var(--rule)':'var(--ink)'});add('text',{x:x0-6,y:Y(v)+4,'text-anchor':'end',fill:'var(--mut)'},v)}
+   SAL.days.forEach((d,i)=>{if(+d.slice(8)%5==0)add('text',{x:X(i),y:y0+ph+17,'text-anchor':'middle',fill:'var(--mut)'},+d.slice(8)+(d.slice(5,7)=='12'?' ธ.ค.':' ม.ค.'))});
+   for(const i of[0,n-1]){const v=R[i][1][j];add('path',{d:v.map((y,q)=>y==null?'':(q&&v[q-1]!=null?'L':'M')+X(q).toFixed(1)+' '+Y(y).toFixed(1)).join(''),fill:'none',...css(i)})}
+   SAL.obs[j].forEach((y,i)=>{if(y!=null)tip(add('circle',{cx:X(i),cy:Y(y),r:3.5,fill:'var(--ink)',stroke:'var(--paper)','stroke-width':1}),`${s} ${+SAL.days[i].slice(8)}/${+SAL.days[i].slice(5,7)}: วัดจริง ${y.toFixed(2)}, `+R.map(([k,v])=>`${k} ${v[j][i].toFixed(2)}`).join(', ')+' psu')})})}}
+const plots=()=>{CH.forEach(chart);amp();sal()};
 async function load(){try{const r=await get();if(!r.ok)throw 0;const n=await r.json();if(!D||n.updated>=D.updated)D=n}catch{if(!D){$('head').textContent='โหลดสถานะไม่ได้';$('age').textContent='จะลองใหม่ทุก 1 นาที ผลการทดสอบด้านล่างยังอ่านได้ตามปกติ'}}if(D){draw();ml();ver()}}
 plots();addEventListener('resize',plots);load();setInterval(()=>{if(!document.hidden)load()},75000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D&&Date.now()/1000-D.updated>75)load()});setInterval(()=>D&&draw(),20000);
 </script></body></html>
