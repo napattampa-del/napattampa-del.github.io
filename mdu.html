@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>ไฟล์ตั้งค่า MDU ของโมเดล v7.3</title>
+<title>ไฟล์ตั้งค่า MDU ของโมเดล v8.0</title>
 <link rel="icon" href="icon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="icon.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /* Colours follow the navy charts used for the model depths: white deep water, blue shallows, buff land, magenta overprint, black-and-white border scale. */
@@ -62,9 +62,9 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 @media(max-width:560px){.mdu,.mdu table,.mdu tbody,.mdu tr,.mdu td,.mdu th{display:block;width:auto!important;min-width:0!important}.mdu thead{display:none}.mdu table{font-size:.9375rem}.mdu tr{padding:12px 0;border-bottom:1px solid var(--rule)}.mdu th,.mdu td,.mdu th:first-child{padding:1px 0;border:0}.mdu .g{padding:30px 0 6px;border-color:var(--ink)}.mdu .g th{padding:0}.mdu td:empty{display:none}.mdu td:nth-child(3)::before{content:"ค่าที่ใช้: ";color:var(--mut)}}
 </style></head><body><div class="wrap">
 <header><p><a href="index.html">กลับไปหน้าสถานะโมเดล</a></p></header>
-<main><h1>ไฟล์ตั้งค่า (MDU) ของโมเดล v7.3</h1>
+<main><h1>ไฟล์ตั้งค่า (MDU) ของโมเดล v8.0</h1>
 <p>MDU คือไฟล์ข้อความที่บอก D-Flow FM ว่าใช้กริดไหน รันช่วงไหน คำนวณอย่างไร และบันทึกอะไร ตารางนี้มีครบทั้ง 84 ตัวแปรในไฟล์</p>
-<p>โมเดลมี 2 แบบ คือรันตรวจ 30 วันกับรันทั้งปี ช่องที่มีค่าเดียวใช้เหมือนกันทั้งสองแบบ ข้อมูลอย่างลม น้ำท่า และน้ำขึ้นน้ำลงไม่ได้อยู่ในไฟล์นี้ แต่อยู่ในไฟล์ที่หัวข้อแรงขับจากภายนอกชี้ไป</p>
+<p>ตารางนี้เป็นของปี 2025 ส่วนปี 2050, 2075 และ 2100 ใช้ค่าเดียวกันทุกตัว ยกเว้น InitialSalinity แต่ละปีรันต่อกันเป็น 40 ช่วง ช่วงละ 7–11 วัน แต่ละช่วงเปลี่ยนเฉพาะเวลาเริ่ม เวลาจบ และไฟล์ที่ใช้รันต่อ การตรวจกับค่าวัดจริงใช้ 15 ธ.ค. 2024 – 13 ม.ค. 2025 ของการรันปี 2025 ข้อมูลอย่างลม น้ำท่า และน้ำขึ้นน้ำลงไม่ได้อยู่ในไฟล์นี้ แต่อยู่ในไฟล์ที่หัวข้อแรงขับจากภายนอกชี้ไป</p>
 <div class="scroll mdu" tabindex="0" role="region" aria-label="ตารางตัวแปรในไฟล์ MDU"><table><thead><tr><th scope="col">ตัวแปร</th><th scope="col">คืออะไร</th><th scope="col">ค่าที่ใช้</th><th scope="col">ความหมายของค่านี้</th></tr></thead><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>ทั่วไป</b> <code>[General]</code></th></tr>
 <tr><th scope="row"><code>Program</code></th><td>ชื่อโปรแกรมที่ใช้ไฟล์นี้</td><td class="v">D-Flow FM</td><td>โปรแกรมคำนวณการไหลแบบกริดยืดหยุ่นของ Deltares</td></tr>
 <tr><th scope="row"><code>fileType</code></th><td>ชนิดของไฟล์</td><td class="v">modelDef</td><td>ไฟล์นิยามโมเดล</td></tr>
@@ -82,7 +82,7 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <tr><th scope="row"><code>Conveyance2D</code></th><td>วิธีคิดรัศมีชลศาสตร์ ซึ่งใช้คำนวณแรงเสียดทาน</td><td class="v">1</td><td>พื้นที่หน้าตัดน้ำหารด้วยความยาวขอบที่เปียก</td></tr>
 <tr><th scope="row"><code>AngLat</code></th><td>ละติจูดอ้างอิงของแรงคอริออลิส (องศา)</td><td class="v">9.0</td><td>ไม่มีผล ใช้เฉพาะกริดพิกัดฉาก กริดนี้คิดตามละติจูดจริงของแต่ละจุด</td></tr>
 </tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>เวลา</b> <code>[time]</code></th></tr>
-<tr><th scope="row"><code>RefDate</code></th><td>วันอ้างอิงที่ใช้นับเวลาทั้งหมด</td><td class="v"><span class="w">30 วัน</span>20240528<br><span class="w">ทั้งปี</span>20240501</td><td><span class="w">30 วัน</span>28 พ.ค. 2024<br><span class="w">ทั้งปี</span>1 พ.ค. 2024</td></tr>
+<tr><th scope="row"><code>RefDate</code></th><td>วันอ้างอิงที่ใช้นับเวลาทั้งหมด</td><td class="v">20240501</td><td>1 พ.ค. 2024</td></tr>
 <tr><th scope="row"><code>Tzone</code></th><td>เขตเวลาของข้อมูลนำเข้า (ชม.)</td><td class="v">7.0</td><td>เวลาไทย UTC+7</td></tr>
 <tr><th scope="row"><code>Tunit</code></th><td>หน่วยของเวลาเริ่มและเวลาจบ</td><td class="v">S</td><td>วินาที</td></tr>
 <tr><th scope="row"><code>DtUser</code></th><td>ช่วงเวลาที่อัปเดตแรงขับจากภายนอก (วินาที)</td><td class="v">300.0</td><td>ทุก 5 นาที</td></tr>
@@ -90,10 +90,10 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <tr><th scope="row"><code>DtMax</code></th><td>ก้าวเวลาคำนวณที่ยาวที่สุด (วินาที)</td><td class="v">60.0</td><td>ไม่เกิน 1 นาที</td></tr>
 <tr><th scope="row"><code>DtInit</code></th><td>ก้าวเวลาแรก (วินาที)</td><td class="v">1.0</td><td></td></tr>
 <tr><th scope="row"><code>AutoTimestep</code></th><td>ให้โปรแกรมปรับก้าวเวลาเองหรือไม่</td><td class="v">1</td><td>ปรับเองตามความเร็วน้ำและขนาดช่องกริด</td></tr>
-<tr><th scope="row"><code>TStart</code></th><td>เวลาเริ่มรัน นับจากวันอ้างอิง</td><td class="v"><span class="w">30 วัน</span>16070400<br><span class="w">ทั้งปี</span>1296000</td><td><span class="w">30 วัน</span>30 พ.ย. 2024<br><span class="w">ทั้งปี</span>16 พ.ค. 2024</td></tr>
-<tr><th scope="row"><code>TStop</code></th><td>เวลาจบรัน นับจากวันอ้างอิง</td><td class="v"><span class="w">30 วัน</span>19958400<br><span class="w">ทั้งปี</span>34214400</td><td><span class="w">30 วัน</span>14 ม.ค. 2025<br><span class="w">ทั้งปี</span>1 มิ.ย. 2025</td></tr>
+<tr><th scope="row"><code>TStart</code></th><td>เวลาเริ่มรัน นับจากวันอ้างอิง</td><td class="v">18403200</td><td>30 พ.ย. 2024</td></tr>
+<tr><th scope="row"><code>TStop</code></th><td>เวลาจบรัน นับจากวันอ้างอิง</td><td class="v">52704000</td><td>1 ม.ค. 2026</td></tr>
 </tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>กระบวนการทางกายภาพ</b> <code>[physics]</code></th></tr>
-<tr><th scope="row"><code>InitialSalinity</code></th><td>ความเค็มตอนเริ่มรัน แบบค่าเดียว (psu)</td><td class="v"><span class="w">30 วัน</span>32.04383403<br><span class="w">ทั้งปี</span>32.043834</td><td><span class="w">30 วัน</span>ใช้เฉพาะจุดที่ไฟล์ความเค็มเริ่มต้นไม่ครอบคลุม<br><span class="w">ทั้งปี</span>ค่าของกรณี ค.ศ. 2100 ใช้เฉพาะจุดที่ไฟล์ความเค็มเริ่มต้นไม่ครอบคลุม</td></tr>
+<tr><th scope="row"><code>InitialSalinity</code></th><td>ความเค็มตอนเริ่มรัน แบบค่าเดียว (psu)</td><td class="v">32.043834</td><td>ค่าของปี 2025 ใช้เฉพาะจุดที่ไฟล์ความเค็มเริ่มต้นไม่ครอบคลุม</td></tr>
 <tr><th scope="row"><code>Idensform</code></th><td>สูตรคำนวณความหนาแน่นของน้ำ</td><td class="v">0</td><td>ความหนาแน่นคงที่ ความเค็มจึงไม่มีผลต่อกระแสน้ำ</td></tr>
 <tr><th scope="row"><code>Salinity</code></th><td>คำนวณความเค็มหรือไม่</td><td class="v">1</td><td>คำนวณ</td></tr>
 <tr><th scope="row"><code>Temperature</code></th><td>คำนวณอุณหภูมิหรือไม่</td><td class="v">0</td><td>ไม่คำนวณ</td></tr>
@@ -123,14 +123,18 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <tr><th scope="row"><code>Wrimap_<wbr>taucurrent</code></th><td>แผนที่ความเค้นเฉือนที่ท้องน้ำ</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
 <tr><th scope="row"><code>Wrimap_<wbr>chezy</code></th><td>แผนที่ค่าความฝืดเชซี</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
 <tr><th scope="row"><code>Wrimap_<wbr>salinity</code></th><td>แผนที่ความเค็ม</td><td class="v">1</td><td>บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>velocity_<wbr>vector</code></th><td>แผนที่ความเร็วน้ำแบบมีทิศทาง</td><td class="v">1</td><td>บันทึก</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>velocity_<wbr>magnitude</code></th><td>แผนที่ขนาดความเร็วน้ำ</td><td class="v">0</td><td>ไม่บันทึก คำนวณจากความเร็วแบบมีทิศทางได้</td></tr>
+<tr><th scope="row"><code>Wrimap_<wbr>tidal_<wbr>potential</code></th><td>แผนที่แรงดึงดูดที่ทำให้เกิดน้ำขึ้นน้ำลง</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
+<tr><th scope="row"><code>NcCompression</code></th><td>บีบอัดไฟล์แผนที่หรือไม่</td><td class="v">1</td><td>บีบอัด</td></tr>
 <tr><th scope="row"><code>Wrimap_<wbr>temperature</code></th><td>แผนที่อุณหภูมิ</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
 <tr><th scope="row"><code>Wrihis_<wbr>salinity</code></th><td>ความเค็มที่สถานี</td><td class="v">1</td><td>บันทึก</td></tr>
 <tr><th scope="row"><code>Wrihis_<wbr>temperature</code></th><td>อุณหภูมิที่สถานี</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
 <tr><th scope="row"><code>Wrihis_<wbr>sourcesink</code></th><td>อัตราน้ำท่าที่ปล่อยเข้าโมเดล</td><td class="v">1</td><td>บันทึก ใช้ตรวจว่าน้ำท่าเข้าครบ</td></tr>
 <tr><th scope="row"><code>OutputDir</code></th><td>โฟลเดอร์เก็บผลลัพธ์</td><td class="v">DFM_<wbr>OUTPUT</td><td></td></tr>
-<tr><th scope="row"><code>MapInterval</code></th><td>ช่วงเวลาบันทึกแผนที่: ทุกกี่วินาที เวลาเริ่ม เวลาจบ</td><td class="v"><span class="w">30 วัน</span>3600 17366400 19958400<br><span class="w">ทั้งปี</span>3600 2678400 34214400</td><td><span class="w">30 วัน</span>ทุก 1 ชั่วโมง ตั้งแต่ 15 ธ.ค. 2024 ถึง 14 ม.ค. 2025<br><span class="w">ทั้งปี</span>ทุก 1 ชั่วโมง ตั้งแต่ 1 มิ.ย. 2024 ถึง 1 มิ.ย. 2025</td></tr>
+<tr><th scope="row"><code>MapInterval</code></th><td>ช่วงเวลาบันทึกแผนที่: ทุกกี่วินาที เวลาเริ่ม เวลาจบ</td><td class="v">3600 19699200 52704000</td><td>ทุก 1 ชั่วโมง ตั้งแต่ 15 ธ.ค. 2024 ถึง 1 ม.ค. 2026</td></tr>
 <tr><th scope="row"><code>HisInterval</code></th><td>ช่วงเวลาบันทึกค่าที่สถานี (วินาที)</td><td class="v">600</td><td>ทุก 10 นาที</td></tr>
-<tr><th scope="row"><code>RstInterval</code></th><td>ช่วงเวลาบันทึกไฟล์สำหรับรันต่อ (วินาที)</td><td class="v"><span class="w">30 วัน</span>432000<br><span class="w">ทั้งปี</span>864000</td><td><span class="w">30 วัน</span>ทุก 5 วันของเวลาในโมเดล<br><span class="w">ทั้งปี</span>ทุกประมาณ 10 วัน รันทั้งปีแบ่งเป็นช่วง ถ้าไฟดับจะรันต่อจากช่วงล่าสุดที่เสร็จ</td></tr>
+<tr><th scope="row"><code>RstInterval</code></th><td>ช่วงเวลาบันทึกไฟล์สำหรับรันต่อ (วินาที)</td><td class="v">864000</td><td>บันทึกเมื่อจบแต่ละช่วง (7–11 วัน) ถ้าไฟดับจะรันต่อจากช่วงล่าสุดที่เสร็จ</td></tr>
 <tr><th scope="row"><code>MapFormat</code></th><td>รูปแบบไฟล์แผนที่</td><td class="v">4</td><td>NetCDF แบบ UGRID สำหรับกริดไม่เป็นระเบียบ</td></tr>
 <tr><th scope="row"><code>NcFormat</code></th><td>รูปแบบไฟล์ NetCDF</td><td class="v">4</td><td>NetCDF-4</td></tr>
 <tr><th scope="row"><code>StatsInterval</code></th><td>ความถี่ของการรายงานความคืบหน้าบนจอ (วินาที)</td><td class="v">3600</td><td>ทุก 1 ชั่วโมงของเวลาในโมเดล</td></tr>
@@ -142,12 +146,8 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <tr><th scope="row"><code>Writepart_<wbr>domain</code></th><td>ไฟล์กริดของแต่ละส่วนที่แบ่งรัน</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
 <tr><th scope="row"><code>Wrimap_<wbr>rain</code></th><td>แผนที่ฝน</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
 <tr><th scope="row"><code>Wrihis_<wbr>rain</code></th><td>ฝนที่สถานี</td><td class="v">0</td><td>ไม่บันทึก</td></tr>
-<tr><th scope="row"><code>Wrimap_<wbr>velocity_<wbr>vector</code></th><td>แผนที่ความเร็วน้ำแบบมีทิศทาง</td><td class="v"><span class="w">ทั้งปี</span>1</td><td>บันทึก</td></tr>
-<tr><th scope="row"><code>Wrimap_<wbr>velocity_<wbr>magnitude</code></th><td>แผนที่ขนาดความเร็วน้ำ</td><td class="v"><span class="w">ทั้งปี</span>0</td><td>ไม่บันทึก คำนวณจากความเร็วแบบมีทิศทางได้</td></tr>
-<tr><th scope="row"><code>Wrimap_<wbr>tidal_<wbr>potential</code></th><td>แผนที่แรงดึงดูดที่ทำให้เกิดน้ำขึ้นน้ำลง</td><td class="v"><span class="w">ทั้งปี</span>0</td><td>ไม่บันทึก</td></tr>
-<tr><th scope="row"><code>NcCompression</code></th><td>บีบอัดไฟล์แผนที่หรือไม่</td><td class="v"><span class="w">ทั้งปี</span>1</td><td>บีบอัด</td></tr>
 </tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>การรันต่อ</b> <code>[restart]</code></th></tr>
-<tr><th scope="row"><code>RestartFile</code></th><td>ไฟล์ที่ใช้รันต่อ</td><td class="v">(ว่าง)</td><td>ว่าง คือเริ่มรันใหม่ตั้งแต่ต้น</td></tr>
+<tr><th scope="row"><code>RestartFile</code></th><td>ไฟล์ที่ใช้รันต่อ</td><td class="v">(ว่าง)</td><td>ว่าง คือเริ่มรันใหม่ตั้งแต่ต้น ช่วงที่ 2 เป็นต้นไปใช้ไฟล์จากช่วงก่อนหน้า</td></tr>
 </tbody><tbody><tr class="g"><th colspan="4" scope="rowgroup"><b>ลมและความกดอากาศ</b> <code>[wind]</code></th></tr>
 <tr><th scope="row"><code>Windhuorzwsbased</code></th><td>ความลึกที่ใช้คิดแรงลมต่อมวลน้ำ</td><td class="v">1</td><td>คิดจากระดับผิวน้ำของช่องกริด</td></tr>
 <tr><th scope="row"><code>ICdtyp</code></th><td>สูตรสัมประสิทธิ์แรงฉุดของลม</td><td class="v">2</td><td>Smith และ Banke แบบกำหนด 2 จุด</td></tr>
