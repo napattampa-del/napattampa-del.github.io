@@ -20,7 +20,7 @@ h1{font-size:clamp(1.5rem,1.15rem + 1.6vw,2.125rem);line-height:1.4;font-weight:
 h2{font-size:1.375rem;line-height:1.45;margin:72px 0 8px;text-wrap:balance}h2+p{margin-top:0}
 p{max-width:44em}
 
-.run{margin:0 0 34px}.run .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.run{margin:0 0 34px}#live>div+.run{margin-top:44px}.run .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
 .run h3{margin:0;font-size:1.0625rem;line-height:1.5;font-weight:600}.run h3 span{display:block;font-weight:400;font-size:.875rem;color:var(--mut)}
 .pc{font-size:1.75rem;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
 .track{position:relative;height:30px;margin-top:10px;border:1px solid var(--ink)}
@@ -66,6 +66,7 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 <section id="vers"><h2>ผลระดับน้ำในหน้านี้มาจากโมเดล v8.0</h2>
 <p>กราฟและอนิเมชันความเค็มยังเป็นของ v7.3 ทุกผลมีเลขเวอร์ชันกำกับ เลขหน้าจุดเปลี่ยนเมื่อเปลี่ยนข้อมูลหลักของโมเดล เลขหลังจุดเปลี่ยนเมื่อแก้เฉพาะจุด</p>
 <div class="scroll" tabindex="0" role="region" aria-label="ตารางเวอร์ชันของโมเดล"><table><thead><tr><th scope="col">เวอร์ชัน</th><th scope="col">สิ่งที่เปลี่ยน</th><th scope="col">รันเสร็จ</th><th scope="col">RMSE (ม.)</th><th scope="col">R²</th><th scope="col">ระดับสูงสุดผ่าน</th></tr></thead><tbody>
+<tr><th scope="row"><b>v8.2</b> ค่าเฉลี่ย 1996–2025</th><td>ลมและความเค็มที่ขอบทะเลเป็นค่าเฉลี่ยรายเดือนของปี 1996–2025 และปรับน้ำขึ้นน้ำลงที่ขอบทะเล 5 องค์ประกอบ (M2, S2, N2, K2, O1) ให้ตรงกับสถานีวัดมากขึ้น (v8.1 เป็นชุดทดลองลมรายชั่วโมง ไม่ได้ใช้ต่อ)</td><td>กำลังรัน</td><td>–</td><td>–</td><td>–</td></tr>
 <tr class=now><th scope="row"><b>v8.0</b> input เดียวกับปี 2025</th><td>น้ำขึ้นน้ำลงครบ 15 องค์ประกอบของ TPXO10-atlas น้ำท่า ลม และความเค็มเป็นค่าเฉลี่ยรายเดือนระยะยาว เหมือนปีในอนาคต ปีที่จำลองคือ ม.ค.–ธ.ค.</td><td>1 ม.ค. 2027 02:17</td><td>0.214</td><td>0.932</td><td>5 จาก 6</td></tr>
 <tr><th scope="row"><b>v7.3</b> การแพร่ของเกลือ</th><td>เพิ่มการแพร่ของความเค็มตามแนวแม่น้ำ 4 สาย เพราะ v7.2 เสียความเค็มเร็วเกินไป ระดับน้ำและน้ำท่วมไม่เปลี่ยน</td><td>31 ธ.ค. 20:34</td><td>0.195</td><td>0.943</td><td>5 จาก 6</td></tr>
 <tr><th scope="row"><b>v7.2</b> FABDEM ทั้งแมพ</th><td>พื้นดินทั้งแมพจาก FABDEM แหล่งเดียว เพิ่มกรุงเทพฯ ชั้นใน ริมแม่กลองตอนล่าง และพื้นดินใต้ 13.25° น.</td><td>31 ธ.ค. 13:14</td><td>0.195</td><td>0.943</td><td>5 จาก 6</td></tr>
@@ -141,6 +142,8 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 
 <section id="log"><h2>บันทึกการเปลี่ยนแปลง</h2>
 <article class="log"><h3>1 มกราคม 2027</h3><ul>
+<li><b>เริ่ม v8.2 เวลา 22:09 น. ใช้แทน v8.0</b> ลมและความเค็มที่ขอบทะเลเป็นค่าเฉลี่ยรายเดือนของปี 1996–2025 และปรับน้ำขึ้นน้ำลงที่ขอบทะเล 5 องค์ประกอบ ปี ค.ศ. 2025 รันตัวเดียวก่อน ช่วง 15 ธ.ค.–13 ม.ค. ใช้ตรวจ 30 วัน ถ้าผ่านจะรันปี 2100, 2050 และ 2075 ต่อ</li>
+<li><b>พักปี ค.ศ. 2025 และ 2100 ของ v8.0</b> เพื่อทดสอบลม น้ำท่า และน้ำขึ้นน้ำลง ชุดนี้จะไม่รันต่อแล้ว</li>
 <li><b>v8.0 ผ่านการตรวจ 30 วัน</b> RMSE เฉลี่ย 0.214 ม. R² เฉลี่ย 0.932 ผ่าน RMSE, R² และเวลาครบ 6 สถานี ระดับน้ำสูงสุดผ่าน 5 จาก 6 เท่ากับ v7.3 จึงไม่ต้องปรับน้ำขึ้นน้ำลงหรือความฝืดใหม่ <a href="#fit">ดูกราฟ</a></li>
 <li><b>ความเค็มในเจ้าพระยาของ v8.0 ยังต่ำเกินไป</b> และต่ำกว่า v7.3 ใช้ดูน้ำท่วมได้ แต่ยังไม่ควรใช้อ่านค่าความเค็มในแม่น้ำ <a href="#sal">ดูตัวเลข</a></li>
   <li><b>เปลี่ยนอนิเมชันระดับน้ำและกระแสน้ำเป็น v8.0</b> <a href="#anim30">ดูอนิเมชัน</a></li>
@@ -242,12 +245,16 @@ summary b{flex:1 1 17em;font-weight:600}summary span{flex:1 1 20em;color:var(--m
 </main></div><script>
 const u=location.hostname.split('.')[0],WEB=location.hostname.endsWith('github.io'),API=`https://api.github.com/repos/${u}/${u}.github.io/contents/status.json?ref=data`,RAW=`https://raw.githubusercontent.com/${u}/${u}.github.io/data/status.json`;
 // GitHub API is fresh but allows 60 calls an hour per network; the raw copy (up to 5 min old) is the fallback.
-async function get(){if(!WEB)return fetch('status.json',{cache:'no-store'});try{const r=await fetch(API,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}});if(r.ok)return r}catch{}return fetch(RAW+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'})}
+const ask=(a,h)=>{const c=new AbortController();setTimeout(()=>c.abort(),12000);return fetch(a,{cache:'no-store',signal:c.signal,...h})};
+async function get(){if(!WEB)return ask('status.json');try{const r=await ask(API,{headers:{Accept:'application/vnd.github.raw+json'}});if(r.ok)return r}catch{}return ask(RAW+'?t='+Math.floor(Date.now()/60000))}
 const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const dur=h=>{if(h==null)return'ยังประเมินไม่ได้';const m=Math.round(h*60),H=Math.floor(m/60);return H>=24?`${Math.floor(H/24)} วัน ${H%24} ชม.`:H?`${H} ชม. ${m%60} นาที`:`${m} นาที`};
 const ms=s=>Date.parse(s.replace(' ','T')+':00+07:00'),fmt=(t,o)=>new Date(t).toLocaleString('th-TH-u-ca-gregory',{timeZone:'Asia/Bangkok',...o});
 const day=t=>fmt(t,{day:'numeric',month:'short',year:'numeric'}),clock=t=>fmt(t,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' น.';
 const DAY=864e5;let D=null;
+// The check against the gauges is the first part of the year run. It gets a bar of its own until the run has passed its last day: name, end, words of the headline
+const CHECK={year82_y2025_run:[['v8.2 ตรวจ 30 วัน: 15 ธ.ค. 2024 ถึง 13 ม.ค. 2025','2025-01-14 00:00','ช่วงตรวจ 30 วันจะรันครบราว '],['v8.2 ตรวจครบสองรอบน้ำเกิด–น้ำตาย: 25 ธ.ค. 2024 ถึง 24 ม.ค. 2025','2025-02-01 00:00','ช่วงตรวจน้ำเกิด–น้ำตายจะรันครบราว ']]};
+function checks(R){const o=[];for(const r of R){const c=(CHECK[r.id]||[]).find(c=>ms(c[1])>ms(r.now));if(!c)continue;const T=(ms(c[1])-ms(r.start))/36e5,v=r.used_hours>0?r.sim_hours/r.used_hours:0;o.push({...r,name:c[0],stop:c[1],head:c[2],total_hours:T,percent:100*r.sim_hours/T,left_hours:v?(T-r.sim_hours)/v:null})}return o}
 // Ticks of the border scale: months for a year run, 5 days for a 30-day check, days for a short test.
 function edges(a,b){const n=(b-a)/DAY,E=[a];if(n>200){const p=fmt(a,{year:'numeric',month:'numeric'}).split('/').map(Number);let m=p[0],y=p[1];for(;;){m++;if(m>12){m=1;y++}const t=Date.parse(`${y}-${String(m).padStart(2,'0')}-01T00:00:00+07:00`);if(t>=b)break;E.push(t)}}else{const s=(n>20?5:n>1?1:n/6)*DAY;for(let t=a+s;t<b-1;t+=s)E.push(t)}return E.concat(b)}
 function scale(a,b){const E=edges(a,b),n=(b-a)/DAY,f=document.createDocumentFragment(),s=el('div',null,'scale'),k=el('div',null,'ticks');s.setAttribute('aria-hidden','true');k.setAttribute('aria-hidden','true');
@@ -260,14 +267,14 @@ function runBox(r){const a=ms(r.start),b=ms(r.stop),now=ms(r.now),x=t=>100*Math.
  t.setAttribute('role','progressbar');t.setAttribute('aria-valuenow',r.percent);t.setAttribute('aria-valuemin',0);t.setAttribute('aria-valuemax',100);t.setAttribute('aria-label',r.name);
  const d=el('dl',null,'facts');for(const[k,v,c]of[['วันที่ในโมเดล',day(now)],['เหลืออีก',dur(r.left_hours)],['เสร็จราว',r.left_hours==null?'–':clock((D.updated+r.left_hours*3600)*1000)],['รันมาแล้ว',dur(r.used_hours)],...(r.errors?[['error',r.errors+' จุด','bad']]:[])]){const w=el('div');w.append(el('dt',k),el('dd',v,c));d.append(w)}
  s.append(top,t,d);return s}
-function draw(){const age=Math.max(0,Math.round((Date.now()/1000-D.updated)/60)),R=D.runs.filter(r=>r.state=='running'),O=D.runs.filter(r=>r.state!='running'),old=R.length&&age>10,err=R.reduce((s,r)=>s+r.errors,0);
+function draw(){const age=Math.max(0,Math.round((Date.now()/1000-D.updated)/60)),R=D.runs.filter(r=>r.state=='running'),O=D.runs.filter(r=>r.state!='running'),C=checks(R),old=R.length&&age>10,err=R.reduce((s,r)=>s+r.errors,0);
  const L=R.map(r=>r.left_hours),end=L.some(v=>v==null)?null:Math.round((D.updated+Math.max(...L)*3600)/3600)*36e5,done=O.find(r=>r.state=='finished');
- $('head').textContent=old?`ไม่ได้รับข้อมูลใหม่มา ${dur(age/60)}`:!R.length?'ตอนนี้ไม่มีโมเดลที่กำลังรัน':end==null?`กำลังรัน ${R.length} ชุด ยังประเมินเวลาเสร็จไม่ได้`:(R.length>1?`${R.length} ชุดที่รันอยู่จะเสร็จครบราว `:'ชุดที่รันอยู่จะเสร็จราว ')+clock(end);
+ $('head').textContent=old?`ไม่ได้รับข้อมูลใหม่มา ${dur(age/60)}`:!R.length?'ตอนนี้ไม่มีโมเดลที่กำลังรัน':C.length&&C[0].left_hours!=null?C[0].head+clock(Math.round((D.updated+C[0].left_hours*3600)/600)*6e5):end==null?`กำลังรัน ${R.length} ชุด ยังประเมินเวลาเสร็จไม่ได้`:(R.length>1?`${R.length} ชุดที่รันอยู่จะเสร็จครบราว `:'ชุดที่รันอยู่จะเสร็จราว ')+clock(end);
  $('age').className=old||err?'bad':'mut';
  $('age').textContent=old?`เครื่องอาจดับหรือเน็ตหลุด ตัวเลขด้านล่างเป็นของ ${clock(D.updated*1000)}`:`อัปเดต ${clock(D.updated*1000)} (${age?age+' นาทีก่อน':'เมื่อครู่'}) `+(R.length?(err?`พบ error ${err} จุด`:'ไม่มี error'):done?`ชุดล่าสุดที่เสร็จคือ ${done.name}`:'');
- const G={};for(const r of R)(G[r.start+r.stop]??=[]).push(r);const F=[];
+ const G={};for(const r of C.concat(R))(G[r.start+r.stop]??=[]).push(r);const F=[];
  for(const g of Object.values(G)){F.push(...g.map(runBox));const w=el('div');w.append(scale(ms(g[0].start),ms(g[0].stop)));F.push(w)}
- if(R.length){const k=el('ul',null,'key small');for(const[c,t]of[['','จำลองแล้ว'],...(R.some(r=>r.total_hours>=1000)?[['l','15 วันแรก ให้โมเดลปรับตัว ไม่นำไปวิเคราะห์']]:[]),['m','ตำแหน่งปัจจุบัน']]){const l=el('li');l.append(el('i',null,c),t);k.append(l)}F.push(k,el('p','แกนเวลาคือวันที่ในปฏิทินของโมเดล ไม่ใช่เวลาจริง','note'))}
+ if(R.length){const k=el('ul',null,'key small');for(const[c,t]of[['','จำลองแล้ว'],...(R.some(r=>r.total_hours>=1000)?[['l','15 วันแรก ให้โมเดลปรับตัว ไม่นำไปวิเคราะห์']]:[]),['m','ตำแหน่งปัจจุบัน']]){const l=el('li');l.append(el('i',null,c),t);k.append(l)}F.push(k,el('p','แกนเวลาคือวันที่ในปฏิทินของโมเดล ไม่ใช่เวลาจริง'+(C.length?' ช่วงตรวจเป็นส่วนต้นของรันทั้งปี ไม่ได้รันแยก':''),'note'))}
  $('live').replaceChildren(...F);
  const N=O.filter(r=>r.name!=r.id&&r.total_hours>1);$('ph').hidden=!N.length;$('pn').textContent=`${N.length} ชุด ไม่รวมชุดลองสั้น ๆ`;       // unnamed and one-hour trials are left out
  $('past').replaceChildren(...N.map(r=>{const l=el('tr');l.append(el('td',r.name),el('td',r.state=='finished'?'เสร็จ':r.state=='paused'?`พักไว้ที่ ${r.percent.toFixed(1)}% จะรันต่อเอง`:`หยุดที่ ${r.percent.toFixed(1)}%`),el('td',dur(r.used_hours)),el('td',clock(r.changed*1000)));return l}))}
@@ -321,7 +328,7 @@ function sal(){if(!SAL)return;const R=SAL.run,n=R.length,mean=v=>{const w=v.filt
    SAL.days.forEach((d,i)=>{if(+d.slice(8)%(nd>15?10:5)==0)add('text',{x:X(i),y:y0+ph+17,'text-anchor':'middle',fill:'var(--mut)'},+d.slice(8)+(d.slice(5,7)=='12'?' ธ.ค.':' ม.ค.'))});
    for(const i of[0,n-1]){const v=R[i][1][j];add('path',{d:v.map((y,q)=>y==null?'':(q&&v[q-1]!=null?'L':'M')+X(q).toFixed(1)+' '+Y(y).toFixed(1)).join(''),fill:'none',...css(i)})}
    SAL.obs[j].forEach((y,i)=>{if(y!=null)tip(add('circle',{cx:X(i),cy:Y(y),r:nd>15?2.6:3.5,fill:'var(--ink)',stroke:'var(--paper)','stroke-width':1}),`${s} ${+SAL.days[i].slice(8)}/${+SAL.days[i].slice(5,7)}: วัดจริง ${y.toFixed(2)}, `+R.map(([k,v])=>`${k} ${v[j][i].toFixed(2)}`).join(', ')+' psu')})})}}
-const plots=()=>{CH.forEach(chart);amp();sal()};
-async function load(){try{const r=await get();if(!r.ok)throw 0;const n=await r.json();if(!D||n.updated>=D.updated)D=n}catch{if(!D){$('head').textContent='โหลดสถานะไม่ได้';$('age').textContent='จะลองใหม่ทุก 1 นาที ผลการทดสอบด้านล่างยังอ่านได้ตามปกติ'}}if(D){draw();ml();ver()}}
-plots();addEventListener('resize',plots);load();setInterval(()=>{if(!document.hidden)load()},75000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D&&Date.now()/1000-D.updated>75)load()});setInterval(()=>D&&draw(),20000);
+const plots=()=>{for(const f of[()=>CH.forEach(chart),amp,sal])try{f()}catch(e){console.error(e)}};
+async function load(){try{const r=await get();if(!r.ok)throw 0;const n=await r.json();if(!D||n.updated>=D.updated)D=n}catch{if(!D){$('head').textContent='โหลดสถานะไม่ได้';$('age').textContent='กำลังลองใหม่ทุก 10 วินาที ผลการทดสอบด้านล่างยังอ่านได้ตามปกติ';setTimeout(()=>{if(!D&&!document.hidden)load()},10000)}}if(D){draw();ml();ver()}}
+load();plots();addEventListener('resize',plots);setInterval(()=>{if(!document.hidden)load()},75000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!D||Date.now()/1000-D.updated>75))load()});setInterval(()=>D&&draw(),20000);
 </script></body></html>
