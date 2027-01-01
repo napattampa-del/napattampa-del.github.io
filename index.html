@@ -20,7 +20,7 @@ h1{font-size:clamp(1.5rem,1.15rem + 1.6vw,2.125rem);line-height:1.4;font-weight:
 h2{font-size:1.375rem;line-height:1.45;margin:72px 0 8px;text-wrap:balance}h2+p{margin-top:0}
 p{max-width:44em}
 
-.run{margin:0 0 34px}#live>div+.run{margin-top:44px}.run .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.run{margin:0 0 34px}#live>div+.run,.run.get{margin-top:44px}.run .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
 .run h3{margin:0;font-size:1.0625rem;line-height:1.5;font-weight:600}.run h3 span{display:block;font-weight:400;font-size:.875rem;color:var(--mut)}
 .pc{font-size:1.75rem;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
 .track{position:relative;height:30px;margin-top:10px;border:1px solid var(--ink)}
@@ -267,6 +267,12 @@ function runBox(r){const a=ms(r.start),b=ms(r.stop),now=ms(r.now),x=t=>100*Math.
  t.setAttribute('role','progressbar');t.setAttribute('aria-valuenow',r.percent);t.setAttribute('aria-valuemin',0);t.setAttribute('aria-valuemax',100);t.setAttribute('aria-label',r.name);
  const d=el('dl',null,'facts');for(const[k,v,c]of[['วันที่ในโมเดล',day(now)],['เหลืออีก',dur(r.left_hours)],['เสร็จราว',r.left_hours==null?'–':clock((D.updated+r.left_hours*3600)*1000)],['รันมาแล้ว',dur(r.used_hours)],...(r.errors?[['error',r.errors+' จุด','bad']]:[])]){const w=el('div');w.append(el('dt',k),el('dd',v,c));d.append(w)}
  s.append(top,t,d);return s}
+// Download of measured levels: a count of stations, no end time, because the length of each record is not known before.
+function fetchBox(g){const q=g.stations&&(g.now||g.stations_done),v=q?100*g.stations_done/g.stations:0,s=el('article',null,'run get'),top=el('div',null,'top'),h=el('h3','ดึงระดับน้ำกรมอุทกศาสตร์'),t=el('div',null,'track'),f=el('i'),d=el('dl',null,'facts');
+ h.append(el('span',{running:q?'น้ำวัดจริงรายชั่วโมง ทีละสถานี':'ตารางน้ำทำนาย ปี 2026 และ 2027',resting:'เว็บไม่ตอบ พัก 15 นาทีแล้วลองใหม่',stopped:'หยุดอยู่',done:'ดึงครบแล้ว'}[g.state]));top.append(h,el('div',q?`${g.stations_done}/${g.stations} สถานี`:`${g.tables} ไฟล์`,'pc'));
+ f.style.width=v+'%';t.append(f);t.setAttribute('role','progressbar');t.setAttribute('aria-valuenow',Math.round(v));t.setAttribute('aria-valuemin',0);t.setAttribute('aria-valuemax',100);t.setAttribute('aria-label','ดึงระดับน้ำกรมอุทกศาสตร์');
+ for(const[k,x]of[...(g.now?[['กำลังดึง',g.now],['ย้อนถึง',g.back_to?day(Date.parse(g.back_to+'T00:00:00+07:00')):'–']]:[]),...(q?[['ได้แล้ว',g.days.toLocaleString('th-TH')+' วัน']]:[]),['ตารางน้ำทำนาย',g.tables+' ไฟล์']]){const w=el('div');w.append(el('dt',k),el('dd',x));d.append(w)}
+ s.append(top,t,d);return s}
 function draw(){const age=Math.max(0,Math.round((Date.now()/1000-D.updated)/60)),R=D.runs.filter(r=>r.state=='running'),O=D.runs.filter(r=>r.state!='running'),C=checks(R),old=R.length&&age>10,err=R.reduce((s,r)=>s+r.errors,0);
  const L=R.map(r=>r.left_hours),end=L.some(v=>v==null)?null:Math.round((D.updated+Math.max(...L)*3600)/3600)*36e5,done=O.find(r=>r.state=='finished');
  $('head').textContent=old?`ไม่ได้รับข้อมูลใหม่มา ${dur(age/60)}`:!R.length?'ตอนนี้ไม่มีโมเดลที่กำลังรัน':C.length&&C[0].left_hours!=null?C[0].head+clock(Math.round((D.updated+C[0].left_hours*3600)/600)*6e5):end==null?`กำลังรัน ${R.length} ชุด ยังประเมินเวลาเสร็จไม่ได้`:(R.length>1?`${R.length} ชุดที่รันอยู่จะเสร็จครบราว `:'ชุดที่รันอยู่จะเสร็จราว ')+clock(end);
@@ -275,6 +281,7 @@ function draw(){const age=Math.max(0,Math.round((Date.now()/1000-D.updated)/60))
  const G={};for(const r of C.concat(R))(G[r.start+r.stop]??=[]).push(r);const F=[];
  for(const g of Object.values(G)){F.push(...g.map(runBox));const w=el('div');w.append(scale(ms(g[0].start),ms(g[0].stop)));F.push(w)}
  if(R.length){const k=el('ul',null,'key small');for(const[c,t]of[['','จำลองแล้ว'],...(R.some(r=>r.total_hours>=1000)?[['l','15 วันแรก ให้โมเดลปรับตัว ไม่นำไปวิเคราะห์']]:[]),['m','ตำแหน่งปัจจุบัน']]){const l=el('li');l.append(el('i',null,c),t);k.append(l)}F.push(k,el('p','แกนเวลาคือวันที่ในปฏิทินของโมเดล ไม่ใช่เวลาจริง'+(C.length?' ช่วงตรวจเป็นส่วนต้นของรันทั้งปี ไม่ได้รันแยก':''),'note'))}
+ if(D.fetch)F.push(fetchBox(D.fetch));
  $('live').replaceChildren(...F);
  const N=O.filter(r=>r.name!=r.id&&r.total_hours>1);$('ph').hidden=!N.length;$('pn').textContent=`${N.length} ชุด ไม่รวมชุดลองสั้น ๆ`;       // unnamed and one-hour trials are left out
  $('past').replaceChildren(...N.map(r=>{const l=el('tr');l.append(el('td',r.name),el('td',r.state=='finished'?'เสร็จ':r.state=='paused'?`พักไว้ที่ ${r.percent.toFixed(1)}% จะรันต่อเอง`:`หยุดที่ ${r.percent.toFixed(1)}%`),el('td',dur(r.used_hours)),el('td',clock(r.changed*1000)));return l}))}
